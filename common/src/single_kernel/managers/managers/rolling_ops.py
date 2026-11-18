@@ -27,6 +27,10 @@ class RollingManager:
         """Return whether the MySQL instance is the primary."""
         return self._clients.instance.fetch_role() == InstanceRole.PRIMARY
 
+    def count_cluster_members(self) -> int:
+        """Count the MySQL cluster members."""
+        return self._clients.instance.count_cluster_members()
+
     def recover_cluster(self) -> None:
         """Recover the MySQL cluster."""
         self._clients.cluster.reboot()
