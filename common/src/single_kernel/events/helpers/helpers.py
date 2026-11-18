@@ -30,7 +30,11 @@ class EventHelpers:
         self._clients = clients
 
         self._config = ConfigHelper(charm, ConfigManager(None, charm.system, clients))
-        self._rolling = RollingHelper(charm, RollingManager(None, charm.system, clients))
+        self._rolling = RollingHelper(
+            charm,
+            RollingManager(None, charm.system, clients),
+            self.build_unit_status,
+        )
 
     @property
     def config(self) -> ConfigHelper:
