@@ -15,7 +15,14 @@ from ops.charm import (
     UpdateStatusEvent,
 )
 from ops.framework import Object
-from ops.model import ActiveStatus, BlockedStatus, ModelError, Unit, WaitingStatus
+from ops.model import (
+    ActiveStatus,
+    BlockedStatus,
+    MaintenanceStatus,
+    ModelError,
+    Unit,
+    WaitingStatus,
+)
 
 from ...core import (
     PASSWORD_KEY_BACKUPS,
@@ -235,19 +242,8 @@ class LifecycleEventHandler(Object):
             logger.debug("Skipping config change: charm is refreshing")
             return
 
-        try:
-            config_old = self._helpers.config.load_config()
-            config_new = self._helpers.config.save_config()
-        except FileNotFoundError as e:
-            logger.debug(f"Skipping configuration: {e}")
-            return
-
-        _______ = self._helpers.config.apply_config(config_old, config_new)
-        restart = self._helpers.config.check_restart(config_old, config_new)
-
-        if self._helpers.cluster_initialized and restart:
-            logger.info("Configuration change requires restart")
-            self._helpers.rolling.callbacks.request_async_lock(callback_id="restart")
+        if self._helpers.apply_config():
+            self._charm.set_unit_status(MaintenanceStatus("Waiting to restart"))
 
     def _on_update_status(self, _: UpdateStatusEvent) -> None:
         """Event handler for the update-status event."""
