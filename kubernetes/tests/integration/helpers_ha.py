@@ -232,26 +232,6 @@ def scale_app_units(juju: Juju, app_name: str, num_units: int) -> None:
         )
 
 
-def get_model_debug_logs(juju: Juju, log_level: str, log_lines: int = 100) -> str:
-    """Return the juju logs from a specific model.
-
-    Args:
-        juju: The juju instance to use.
-        log_level: The logging level to return messages from
-        log_lines: The maximum lines to return at once
-    """
-    return subprocess.check_output(
-        [
-            "juju",
-            "debug-log",
-            f"--model={juju.model}",
-            f"--level={log_level}",
-            f"--limit={log_lines}",
-        ],
-        text=True,
-    )
-
-
 def get_unit_address(juju: Juju, app_name: str, unit_name: str) -> str:
     """Get the application unit IP."""
     model_status = juju.status()
