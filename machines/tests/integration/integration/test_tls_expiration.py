@@ -30,8 +30,8 @@ TABLE_NAME = "tls_expiration"
 
 # The provider renews its CA once it is `certificate-validity` away from expiring,
 # and the CA validity must be at least twice the certificate one
-CERTIFICATE_VALIDITY_SECS = 10 * MINUTE_SECS
-CA_VALIDITY_SECS = 25 * MINUTE_SECS
+CERTIFICATE_VALIDITY_SECS = 5 * MINUTE_SECS
+CA_VALIDITY_SECS = 15 * MINUTE_SECS
 
 CA_FILE = "custom-ca.pem"
 CERT_FILE = "custom-server-cert.pem"
