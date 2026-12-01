@@ -120,7 +120,10 @@ def test_full_cluster_crash_with_corrupted_relay_log(juju: Juju, continuous_writ
 
     logging.info("Check the applier relay log was reset on all instances")
     for unit_name in mysql_units:
-        assert RELAY_LOG_RESET_MESSAGE in get_unit_warning_logs(juju, unit_name)
+        unit_warning_logs = get_unit_warning_logs(juju, unit_name)
+        assert (
+            RELAY_LOG_RESET_MESSAGE in unit_warning_logs
+        ), f"No relay log reset found in {unit_name} warning logs:\n{unit_warning_logs}"
         assert get_applier_last_error_number(juju, unit_name) == 0
 
     # Ensure continuous writes still incrementing for all units
@@ -142,8 +145,13 @@ def corrupt_applier_relay_log(juju: Juju, unit_name: str) -> None:
 
 def get_unit_warning_logs(juju: Juju, unit_name: str) -> str:
     """Return the full warning (and above) debug log of a unit."""
+    # NOTE: filter on the fully-qualified unit tag (`unit-<app>-<n>`).
+    # Juju 2.9 kubernetes models don't rewrite unit names (`<app>/<n>`) passed to
+    # --include and match them verbatim against the log entities (selecting
+    # nothing), while the tag form works on every Juju version and model type.
+    unit_tag = f"unit-{unit_name.replace('/', '-')}"
     return juju.cli(
-        "debug-log", "--replay", "--no-tail", "--level=WARNING", f"--include={unit_name}"
+        "debug-log", "--replay", "--no-tail", "--level=WARNING", f"--include={unit_tag}"
     )
 
 
