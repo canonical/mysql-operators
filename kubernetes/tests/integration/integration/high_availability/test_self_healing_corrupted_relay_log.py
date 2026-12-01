@@ -121,9 +121,9 @@ def test_full_cluster_crash_with_corrupted_relay_log(juju: Juju, continuous_writ
     logging.info("Check the applier relay log was reset on all instances")
     for unit_name in mysql_units:
         unit_warning_logs = get_unit_warning_logs(juju, unit_name)
-        assert (
-            RELAY_LOG_RESET_MESSAGE in unit_warning_logs
-        ), f"No relay log reset found in {unit_name} warning logs:\n{unit_warning_logs}"
+        assert RELAY_LOG_RESET_MESSAGE in unit_warning_logs, (
+            f"No relay log reset found in {unit_name} warning logs:\n{unit_warning_logs}"
+        )
         assert get_applier_last_error_number(juju, unit_name) == 0
 
     # Ensure continuous writes still incrementing for all units
