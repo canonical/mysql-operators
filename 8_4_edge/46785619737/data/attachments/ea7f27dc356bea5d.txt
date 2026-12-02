@@ -1,0 +1,29 @@
+Dec 02 02:42:01 [32mINFO    [0m integration.integration.test_backup_gcp:test_backup_gcp.py:264 Deploying a new mysql cluster
+Dec 02 02:42:01 [32mINFO    [0m jubilant:_juju.py:308 cli: juju deploy --model testing ./mysql_ubuntu@26.04-amd64.charm another-mysql --base ubuntu@26.04 --config cluster-name=test_cluster --config profile=testing
+Dec 02 02:44:46 [32mINFO    [0m jubilant:_juju.py:308 cli: juju integrate --model testing another-mysql s3-integrator
+Dec 02 02:45:05 [32mINFO    [0m integration.integration.test_backup_gcp:test_backup_gcp.py:289 Rotating all mysql credentials
+Dec 02 02:45:05 [32mINFO    [0m jubilant:_juju.py:308 cli: juju status --model testing --format json
+Dec 02 02:45:05 [32mINFO    [0m jubilant:_juju.py:308 cli: juju run --model testing --format json another-mysql/0 get-cluster-status --wait 300s --params /root/snap/juju/common/tmpo0i8rc_i
+Dec 02 02:45:09 [32mINFO    [0m jubilant:_juju.py:308 cli: juju status --model testing --format json
+Dec 02 02:45:09 [32mINFO    [0m jubilant:_juju.py:308 cli: juju run --model testing --format json another-mysql/0 set-password --params /root/snap/juju/common/tmpgrgss1yq
+Dec 02 02:45:13 [32mINFO    [0m jubilant:_juju.py:308 cli: juju run --model testing --format json another-mysql/0 set-password --params /root/snap/juju/common/tmp_zzxc6sm
+Dec 02 02:45:20 [32mINFO    [0m jubilant:_juju.py:308 cli: juju run --model testing --format json another-mysql/0 get-password --params /root/snap/juju/common/tmpv7vhuoa4
+Dec 02 02:45:26 [32mINFO    [0m integration.integration.test_backup_gcp:test_backup_gcp.py:302 Syncing S3 config and credentials
+Dec 02 02:45:26 [32mINFO    [0m jubilant:_juju.py:308 cli: juju add-secret --model testing e4d362d0 --file /root/snap/juju/common/tmphyk9ooj8
+Dec 02 02:45:26 [32mINFO    [0m jubilant:_juju.py:308 cli: juju grant-secret --model testing secret:qiij34ov069abe2fjlrg s3-integrator
+Dec 02 02:45:26 [32mINFO    [0m jubilant:_juju.py:308 cli: juju config --model testing s3-integrator credentials=secret:qiij34ov069abe2fjlrg endpoint=https://storage.googleapis.com bucket=data-charms-testing path=mysql/ddfacc31-8faa-455b-bec9-436bb9017a54 region=us-east-1
+Dec 02 02:45:37 [32mINFO    [0m integration.integration.test_backup_gcp:test_backup_gcp.py:311 Restoring backup_id='2026-12-02T02:31:32Z'
+Dec 02 02:45:37 [32mINFO    [0m jubilant:_juju.py:308 cli: juju run --model testing --format json another-mysql/0 restore --params /root/snap/juju/common/tmpgo8a135s
+Dec 02 02:46:20 [32mINFO    [0m integration.integration.test_backup_gcp:test_backup_gcp.py:315 Ensuring that the pre-backup inserted value exists in database, while post-backup inserted value does not
+Dec 02 02:46:20 [32mINFO    [0m integration.integration.test_backup_gcp:test_backup_gcp.py:329 Inserting value after restore
+Dec 02 02:46:20 [32mINFO    [0m jubilant:_juju.py:308 cli: juju status --model testing --format json
+Dec 02 02:46:21 [32mINFO    [0m jubilant:_juju.py:308 cli: juju status --model testing --format json
+Dec 02 02:46:21 [32mINFO    [0m jubilant:_juju.py:308 cli: juju run --model testing --format json another-mysql/0 get-cluster-status --wait 300s --params /root/snap/juju/common/tmpijtobgls
+Dec 02 02:46:25 [32mINFO    [0m jubilant:_juju.py:308 cli: juju run --model testing --format json another-mysql/0 get-password --params /root/snap/juju/common/tmp71dfqsd_
+Dec 02 02:46:28 [32mINFO    [0m jubilant:_juju.py:308 cli: juju status --model testing --format json
+Dec 02 02:46:29 [32mINFO    [0m jubilant:_juju.py:308 cli: juju status --model testing --format json
+Dec 02 02:46:29 [32mINFO    [0m jubilant:_juju.py:308 cli: juju status --model testing --format json
+Dec 02 02:46:29 [32mINFO    [0m jubilant:_juju.py:308 cli: juju run --model testing --format json another-mysql/0 get-password --params /root/snap/juju/common/tmp6zb4uib0
+Dec 02 02:46:32 [32mINFO    [0m jubilant:_juju.py:308 cli: juju status --model testing --format json
+Dec 02 02:46:32 [32mINFO    [0m integration.integration.test_backup_gcp:test_backup_gcp.py:334 Ensuring that pre-backup and post-restore values exist in the database
+Dec 02 02:46:32 [32mINFO    [0m integration.integration.test_backup_gcp:test_backup_gcp.py:58 Cleaning backups from cloud buckets
