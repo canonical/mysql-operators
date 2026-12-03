@@ -6,9 +6,12 @@ import logging
 from io import StringIO
 from typing import Any
 
+from charmlibs.interfaces.ldap import LdapProviderData
+
 from ....workload import BaseSystem
 from ...clients import Clients
 from .config_audit import AuditConfigHelper, AuditFormat, AuditPolicy, AuditStrategy
+from .config_ldap import LDAPConfigHelper
 from .config_password import PasswordConfigHelper
 from .config_profile import Profile, ProfileConfigHelper
 
@@ -31,7 +34,10 @@ class ConfigManager:
         self._clients = clients
 
         self._audit_enabled = True
+        self._ldap_enabled = False
+
         self._audit_helper = AuditConfigHelper(system.paths)
+        self._ldap_helper = LDAPConfigHelper()
         self._profile_helper = ProfileConfigHelper(system.paths)
         self._password_helper = PasswordConfigHelper()
 
@@ -40,6 +46,9 @@ class ConfigManager:
         audit_format: AuditFormat,
         audit_policy: AuditPolicy,
         audit_strategy: AuditStrategy,
+        ldap_information: LdapProviderData | None,
+        ldap_roles_map: str | None,
+        ldap_search_attribute: str,
         binlog_retention_days: int,
         instance_address: str,
         memory_profile: Profile,
@@ -76,8 +85,24 @@ class ConfigManager:
         }
 
         if self._audit_enabled:
-            audit_config = self._audit_helper.get_config(audit_format, audit_policy, audit_strategy)
-            config.update(audit_config)
+            config.update(
+                self._audit_helper.get_config(
+                    fmt=audit_format,
+                    policy=audit_policy,
+                    strategy=audit_strategy,
+                ),
+            )
+        if self._ldap_enabled:
+            config.update(
+                self._ldap_helper.get_config(
+                    base_dn=ldap_information.base_dn,
+                    bind_user=ldap_information.bind_dn,
+                    bind_pass=ldap_information.bind_password,
+                    conn_url=ldap_information.urls[0],
+                    roles_map=ldap_roles_map,
+                    search_attr=ldap_search_attribute,
+                ),
+            )
 
         return config
 
@@ -121,6 +146,7 @@ class ConfigManager:
         all_static_keys = (
             self.static_keys
             | self._audit_helper.static_keys
+            | self._ldap_helper.static_keys
             | self._profile_helper.static_keys
             | self._password_helper.static_keys
         )
@@ -132,6 +158,7 @@ class ConfigManager:
         all_static_keys = (
             self.static_keys
             | self._audit_helper.static_keys
+            | self._ldap_helper.static_keys
             | self._profile_helper.static_keys
             | self._password_helper.static_keys
         )
@@ -145,3 +172,7 @@ class ConfigManager:
     def toggle_audit_plugin(self, enable: bool) -> None:
         """Toggle the audit plugin."""
         self._audit_enabled = enable
+
+    def toggle_ldap_plugin(self, enable: bool) -> None:
+        """Toggle the LDAP plugin."""
+        self._ldap_enabled = enable
