@@ -60,6 +60,9 @@ class ConfigHelper:
             audit_format=AuditFormat.JSON,
             audit_policy=self._charm.config.logs_audit_policy,
             audit_strategy=self._charm.config.plugin_audit_strategy,
+            ldap_information=self._charm.ldap.get_ldap_information(),
+            ldap_roles_map=self._charm.config.ldap_map,
+            ldap_search_attribute=self._charm.config.ldap_search_attribute,
             binlog_retention_days=self._charm.config.binlog_retention_days,
             instance_address=unit_hostname,
             memory_profile=self._charm.config.profile,
@@ -74,3 +77,11 @@ class ConfigHelper:
         # against the configuration that gets read from the persisted file. The latter
         # returns all its values as strings, due to Python's configparser library usage.
         return {key: str(val) for key, val in config.items()}
+
+    def toggle_audit_plugin(self, enable: bool) -> None:
+        """Toggle the audit plugin."""
+        self._manager.toggle_audit_plugin(enable)
+
+    def toggle_ldap_plugin(self, enable: bool) -> None:
+        """Toggle the LDAP plugin."""
+        self._manager.toggle_ldap_plugin(enable)
