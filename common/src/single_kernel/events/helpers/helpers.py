@@ -57,6 +57,11 @@ class EventHelpers:
 
         return self._charm.cluster_name in cluster_labels
 
+    @property
+    def ldap_enabled(self) -> bool:
+        """Return whether LDAP is enabled."""
+        return self._config.check_ldap()
+
     def apply_config(self) -> None:
         """Apply the MySQL instance config."""
         try:
