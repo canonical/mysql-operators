@@ -147,6 +147,10 @@ class ClusterEventHandler(Object):
             event.fail(f"The action cannot be run for user {username}")
             return
 
+        if self._helpers.ldap_enabled:
+            event.fail("The action cannot be run while LDAP is enabled")
+            return
+
         try:
             password = self._charm.secret_store.get_value(
                 secret_label=self._charm.secret_label,
@@ -171,6 +175,9 @@ class ClusterEventHandler(Object):
             event.fail(f"The action cannot be run for user {username}")
             return
 
+        if self._helpers.ldap_enabled:
+            event.fail("The action cannot be run while LDAP is enabled")
+            return
         if not self._charm.unit.is_leader():
             event.fail("The action can only be run on the leader unit")
             return
