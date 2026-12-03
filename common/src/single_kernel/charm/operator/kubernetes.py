@@ -184,6 +184,11 @@ class K8sCharm(BaseCharm):
         return self._handler_database
 
     @property
+    def ldap(self) -> LDAPEventHandler:
+        """Return the operator LDAP handler."""
+        return self._handler_ldap
+
+    @property
     def replication(self) -> ReplicationEventHandler:
         """Return the operator replication handler."""
         return self._handler_replication
