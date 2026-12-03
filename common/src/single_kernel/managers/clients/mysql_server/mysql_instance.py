@@ -30,10 +30,14 @@ class MySQLInstanceClient:
         "performance_schema",
         "sys",
     }
-    system_components = {
+
+    supported_components = {
         "audit_log_filter": "file://component_audit_log_filter",
         "binlog_utils_udf": "file://component_binlog_utils_udf",
         "validate_password": "file://component_validate_password",
+    }
+    supported_plugins = {
+        "authentication_ldap_simple": "authentication_ldap_simple.so",
     }
 
     def __init__(
@@ -285,7 +289,7 @@ class MySQLInstanceClient:
         installed_components = self._client.search_instance_components("%")
 
         for component_name in components:
-            component_urn = self.system_components.get(component_name)
+            component_urn = self.supported_components.get(component_name)
             if component_urn in installed_components:
                 logger.debug(f"Component {component_name} already installed")
                 continue
@@ -294,6 +298,21 @@ class MySQLInstanceClient:
                 continue
 
             self._client.install_instance_component(component_urn)
+
+    def install_plugins(self, plugins: Sequence[str]) -> None:
+        """Install the provided components into the instance."""
+        installed_plugins = self._client.search_instance_plugins("%")
+
+        for plugin_name in plugins:
+            plugin_path = self.supported_plugins.get(plugin_name)
+            if plugin_path in installed_plugins:
+                logger.debug(f"Plugin {plugin_name} already installed")
+                continue
+            if plugin_path is None:
+                logger.warning(f"Plugin {plugin_name} is not supported")
+                continue
+
+            self._client.install_instance_plugin(plugin_name, plugin_path)
 
     def kill_client_sessions(self) -> None:
         """Kill the instance open client connections."""
