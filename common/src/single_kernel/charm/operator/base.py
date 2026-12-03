@@ -31,6 +31,7 @@ from ...core import (
 from ...events import (
     CustomEvents,
     DatabaseEventHandler,
+    LDAPEventHandler,
     ReplicationEventHandler,
 )
 from ...managers.clients import Clients
@@ -73,6 +74,12 @@ class BaseCharm(CharmBase, Generic[T], ABC):
     @abstractmethod
     def database(self) -> DatabaseEventHandler:
         """Return the operator database handler."""
+        raise NotImplementedError()
+
+    @property
+    @abstractmethod
+    def ldap(self) -> LDAPEventHandler:
+        """Return the operator LDAP handler."""
         raise NotImplementedError()
 
     @property
