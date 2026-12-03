@@ -19,6 +19,8 @@ class CharmConfig(BaseModel):
     profile: Profile
     profile_limit_memory: int | None = None
     binlog_retention_days: int
+    ldap_map: str | None = None
+    ldap_search_attribute: str
     logs_retention_period: str | int
     logs_audit_policy: AuditPolicy
     plugin_audit_enabled: bool
@@ -70,6 +72,23 @@ class CharmConfig(BaseModel):
         """Check binlog retention days."""
         if value < 1:
             raise ValueError("binlog-retention-days must be greater than 0")
+
+        return value
+
+    @field_validator("ldap_map")
+    @classmethod
+    def ldap_map_validator(cls, value: str | None) -> str | None:
+        """Check LDAP map."""
+        if not value:
+            return
+
+        role_mappings = value.split(",")
+        role_mappings = (mapping.strip() for mapping in role_mappings)
+
+        for mapping in role_mappings:
+            mapping_parts = mapping.split("=")
+            if len(mapping_parts) != 2:
+                raise ValueError("The role-map must contain value pairs split by commas")
 
         return value
 
