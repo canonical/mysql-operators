@@ -6,6 +6,7 @@ from .backup import BaseBackupManager, S3BackupManager
 from .cluster import ClusterManager
 from .config import ConfigManager
 from .database import DatabaseManager
+from .ldap import LDAPManager
 from .lifecycle import LifecycleManager
 from .logrotate import LogrotateManager
 from .replication import (
