@@ -24,6 +24,7 @@ from ...events.handlers import (
     BackupS3EventHandler,
     ClusterEventHandler,
     DatabaseEventHandler,
+    LDAPEventHandler,
     LifecycleEventHandler,
     LogRotationEventHandler,
     ReplicationEventHandler,
@@ -42,6 +43,7 @@ from ...managers.managers import (
     ClientTLSManager,
     ClusterManager,
     DatabaseManager,
+    LDAPManager,
     LifecycleManager,
     LogrotateManager,
     PeerTLSManager,
@@ -114,6 +116,11 @@ class K8sCharm(BaseCharm):
             charm=self,
             helpers=self._helpers,
             manager=DatabaseManager(self._state, self._system, self._clients),
+        )
+        self._handler_ldap = LDAPEventHandler(
+            charm=self,
+            helpers=self._helpers,
+            manager=LDAPManager(self._state, self._system, self._clients),
         )
         self._handler_lifecycle = LifecycleEventHandler(
             charm=self,
