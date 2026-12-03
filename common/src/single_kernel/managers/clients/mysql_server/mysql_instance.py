@@ -35,6 +35,9 @@ class MySQLInstanceClient:
         "binlog_utils_udf": "file://component_binlog_utils_udf",
         "validate_password": "file://component_validate_password",
     }
+    system_plugins = {
+        "authentication_ldap_simple": "authentication_ldap_simple.so",
+    }
 
     def __init__(
         self,
@@ -265,6 +268,21 @@ class MySQLInstanceClient:
                 continue
 
             self._client.install_instance_component(component_urn)
+
+    def install_plugins(self, plugins: Sequence[str]) -> None:
+        """Install the provided components into the instance."""
+        installed_plugins = self._client.search_instance_plugins("%")
+
+        for plugin_name in plugins:
+            plugin_path = self.system_plugins.get(plugin_name)
+            if plugin_path in installed_plugins:
+                logger.debug(f"Plugin {plugin_name} already installed")
+                continue
+            if plugin_path is None:
+                logger.warning(f"Plugin {plugin_name} is not supported")
+                continue
+
+            self._client.install_instance_plugin(plugin_name, plugin_path)
 
     def kill_client_sessions(self) -> None:
         """Kill the instance open client connections."""
