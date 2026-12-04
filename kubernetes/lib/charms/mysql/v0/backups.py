@@ -371,7 +371,11 @@ class MySQLBackups(Object):
             return False, "Cluster status unknown"
 
         cluster_status = cluster_status["defaultReplicaSet"]["status"]
-        if cluster_status not in [ClusterStatus.OK, ClusterStatus.OK_PARTIAL]:
+        if cluster_status not in [
+            ClusterStatus.OK,
+            ClusterStatus.OK_PARTIAL,
+            ClusterStatus.OK_NO_TOLERANCE,
+        ]:
             return False, "Cluster is not in a healthy state"
 
         return True, None
