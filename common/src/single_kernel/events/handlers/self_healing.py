@@ -176,6 +176,9 @@ class SelfHealingEventHandler(Object):
         state = self._manager.fetch_instance_state()
         leader = self._charm.unit.is_leader()
 
+        if state in [InstanceState.OFFLINE, InstanceState.ERROR]:
+            self._manager.reset_replication()
+
         match state, leader:
             case InstanceState.ONLINE, True:
                 self._recover_from_online_leader()
