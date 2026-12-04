@@ -74,23 +74,17 @@ class SelfHealingManager:
         self._clients.cluster.drop_metadata()
         self._clients.recreate_cluster(instance_label)
 
-    def recover_applier_relay_log(self) -> bool:
-        """Reset the applier relay log when corrupted.
+    def reset_replication(self) -> None:
+        """Reset the instance replication."""
+        if self._clients.instance.check_replication():
+            logger.debug("Skipping replication reset: threads are healthy")
+            return
 
-        Returns:
-            whether the relay log was reset.
-        """
-        if not self._clients.instance.is_applier_relay_log_corrupted():
-            return False
-
-        logger.warning("Replication applier relay log is corrupted. Resetting it")
         try:
-            self._clients.instance.reset_applier_relay_log()
+            self._clients.instance.stop_replication()
+            self._clients.instance.reset_replication()
         except ExecutionError as e:
-            logger.error(f"Failed to reset the applier relay log: {e}")
-            return False
-
-        return True
+            logger.warning(f"Failed to reset the replication: {e}")
 
     def stop_replication(self) -> None:
         """Stop the instance replication."""
