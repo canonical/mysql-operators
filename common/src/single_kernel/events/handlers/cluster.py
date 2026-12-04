@@ -202,7 +202,12 @@ class ClusterEventHandler(Object):
                 self._promote_instance(event, force)
                 self._manager.update_state()
             case _:
-                event.fail(f"The action cannot be run for scope {scope}")
+                message = (
+                    "The action requires the scope parameter to be set to either "
+                    "'unit' or 'cluster'"
+                )
+                event.fail(message)
+                logger.info(message)
                 return
 
     def _on_recreate_cluster(self, event: ActionEvent) -> None:
