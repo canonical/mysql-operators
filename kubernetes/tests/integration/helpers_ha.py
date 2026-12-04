@@ -9,12 +9,12 @@ import uuid
 from collections.abc import Callable, Generator
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Any
 
 import jubilant
 import yaml
 from jubilant import CLIError, Juju
 from jubilant.statustypes import Status
+from jubilant.unittypes import RelationData
 from lightkube.core.client import Client
 from lightkube.resources.core_v1 import Endpoints, PersistentVolume, PersistentVolumeClaim, Pod
 from tenacity import (
@@ -232,26 +232,6 @@ def scale_app_units(juju: Juju, app_name: str, num_units: int) -> None:
         )
 
 
-def get_model_debug_logs(juju: Juju, log_level: str, log_lines: int = 100) -> str:
-    """Return the juju logs from a specific model.
-
-    Args:
-        juju: The juju instance to use.
-        log_level: The logging level to return messages from
-        log_lines: The maximum lines to return at once
-    """
-    return subprocess.check_output(
-        [
-            "juju",
-            "debug-log",
-            f"--model={juju.model}",
-            f"--level={log_level}",
-            f"--limit={log_lines}",
-        ],
-        text=True,
-    )
-
-
 def get_unit_address(juju: Juju, app_name: str, unit_name: str) -> str:
     """Get the application unit IP."""
     model_status = juju.status()
@@ -261,16 +241,6 @@ def get_unit_address(juju: Juju, app_name: str, unit_name: str) -> str:
             return status.address
 
     raise Exception("No application unit found")
-
-
-def get_unit_info(juju: Juju, unit_name: str) -> dict:
-    """Return a dictionary with the show-unit data."""
-    output = subprocess.check_output(
-        ["juju", "show-unit", f"--model={juju.model}", "--format=json", unit_name],
-        text=True,
-    )
-
-    return json.loads(output)
 
 
 def get_unit_process_id(juju: Juju, unit_name: str, process_name: str) -> int | None:
@@ -287,7 +257,7 @@ def get_unit_process_id(juju: Juju, unit_name: str, process_name: str) -> int | 
         return None
 
 
-def get_unit_relation_data(juju: Juju, unit_name: str, relation_name: str) -> dict[str, Any]:
+def get_unit_relation_data(juju: Juju, unit_name: str, relation_name: str) -> RelationData:
     """Returns a list that contains the relation-data.
 
     Args:
@@ -298,15 +268,11 @@ def get_unit_relation_data(juju: Juju, unit_name: str, relation_name: str) -> di
     Returns:
         A dictionary containing the relation data-bags
     """
-    unit_info = get_unit_info(juju, unit_name)
+    unit_info = juju.show_unit(unit_name)
     if not unit_info:
         raise ValueError(f"No unit info could be grabbed for unit {unit_name}")
 
-    relation_data = [
-        value
-        for value in unit_info[unit_name]["relation-info"]
-        if value["endpoint"] == relation_name
-    ]
+    relation_data = [value for value in unit_info.relation_info if value.endpoint == relation_name]
     if not relation_data:
         raise ValueError(f"No relation data could be grabbed for relation {relation_name}")
 

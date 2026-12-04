@@ -177,7 +177,7 @@ def get_unit_certificates_ca(juju: Juju, unit_name: str, relation_name: str) -> 
         TLS CA or an empty string if there is no CA.
     """
     relation_data = get_unit_relation_data(juju, unit_name, relation_name)
-    relation_fields = json.loads(relation_data["application-data"]["certificates"])
+    relation_fields = json.loads(relation_data.app_data["certificates"])
     if not relation_fields:
         raise ValueError(f"No relation data could be grabbed for relation {relation_name}")
 
