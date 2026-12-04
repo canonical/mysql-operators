@@ -80,8 +80,8 @@ def test_relation_creation(juju: Juju):
     app_leader = get_app_leader(juju, APPLICATION_APP_NAME)
     relation_data = get_unit_relation_data(juju, app_leader, "database")
 
-    assert not {"password", "username"} <= set(relation_data["application-data"])
-    assert "secret-user" in relation_data["application-data"]
+    assert not {"password", "username"} <= set(relation_data.app_data)
+    assert "secret-user" in relation_data.app_data
 
 
 def test_relation_broken(juju: Juju):

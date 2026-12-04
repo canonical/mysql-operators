@@ -7,6 +7,7 @@ import logging
 
 import jubilant
 from jubilant import Juju
+from jubilant.unittypes import RelationData
 
 from ...constants import BACKUPS_USERNAME, DATABASE_PASSWORD_LEN
 from ...helpers import execute_queries_on_unit, generate_random_password
@@ -137,8 +138,8 @@ def test_relation_creation(juju: Juju):
     app_leader = get_app_leader(juju, APPLICATION_APP_NAME)
     relation_data = get_unit_relation_data(juju, app_leader, DATABASE_RELATION_NAME)
 
-    assert not {"password", "username"} <= set(relation_data["application-data"])
-    assert "secret-user" in relation_data["application-data"]
+    assert not {"password", "username"} <= set(relation_data.app_data)
+    assert "secret-user" in relation_data.app_data
 
 
 def test_read_only_endpoints(juju: Juju):
@@ -229,7 +230,7 @@ def check_read_only_endpoints(juju: Juju, app_name: str, relation_name: str) -> 
     return all(read_endpoint_ip in unit_ips for read_endpoint_ip in read_only_endpoint_ips)
 
 
-def get_read_only_endpoints(relation_data: dict) -> set[str]:
+def get_read_only_endpoints(relation_data: RelationData) -> set[str]:
     """Returns the read-only-endpoints from the relation data.
 
     Args:
@@ -237,11 +238,10 @@ def get_read_only_endpoints(relation_data: dict) -> set[str]:
     Returns:
         a set that contains the read-only-endpoints
     """
-    related_units = relation_data["related-units"]
     read_only_endpoints = set()
-    for _, relation_data in related_units.items():
-        assert "data" in relation_data
-        data = relation_data["data"]["data"]
+
+    for _, unit_data in relation_data.related_units.items():
+        data = unit_data.data["data"]
 
         try:
             j_data = json.loads(data)
@@ -257,7 +257,7 @@ def get_read_only_endpoints(relation_data: dict) -> set[str]:
     return read_only_endpoints
 
 
-def get_read_only_endpoint_ips(relation_data: dict) -> list[str]:
+def get_read_only_endpoint_ips(relation_data: RelationData) -> list[str]:
     """Returns the read-only-endpoint hostnames from the relation data.
 
     Args:
