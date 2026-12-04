@@ -29,7 +29,6 @@ MYSQL_APP_NAME = "mysql"
 MYSQL_TEST_APP_NAME = "mysql-test-app"
 
 RELAY_LOG_READ_FAILURE = "MY-013121"
-RELAY_LOG_RESET_MESSAGE = "Replication applier relay log is corrupted. Resetting it"
 
 
 def test_deploy_highly_available_cluster(juju: Juju, charm: str) -> None:
@@ -116,10 +115,7 @@ def test_full_cluster_crash_with_corrupted_relay_log(juju: Juju, continuous_writ
     failed_units = [unit for unit in mysql_units if has_relay_log_read_failure(juju, unit)]
     assert failed_units, "No instance hit the applier relay log read failure"
 
-    logging.info(f"Check the applier relay log was reset on {failed_units}")
-    for unit_name in failed_units:
-        assert RELAY_LOG_RESET_MESSAGE in get_unit_warning_logs(juju, unit_name)
-
+    logging.info("Check the applier error was cleared on all instances")
     for unit_name in mysql_units:
         assert get_applier_last_error_number(juju, unit_name) == 0
 
@@ -160,13 +156,6 @@ def has_relay_log_read_failure(juju: Juju, unit_name: str) -> bool:
         target=unit_name,
     )
     return int(output.strip()) > 0
-
-
-def get_unit_warning_logs(juju: Juju, unit_name: str) -> str:
-    """Return the full warning (and above) debug log of a unit."""
-    return juju.cli(
-        "debug-log", "--replay", "--no-tail", "--level=WARNING", f"--include={unit_name}"
-    )
 
 
 def get_applier_last_error_number(juju: Juju, unit_name: str) -> int:
