@@ -123,7 +123,11 @@ class BaseBackupManager(ABC):
         """Check the MySQL cluster health."""
         instances = self._clients.cluster.fetch_instances()
 
-        if self._clients.cluster.fetch_state() not in [ClusterStatus.OK, ClusterStatus.OK_PARTIAL]:
+        if self._clients.cluster.fetch_state() not in [
+            ClusterStatus.OK,
+            ClusterStatus.OK_PARTIAL,
+            ClusterStatus.OK_NO_TOLERANCE,
+        ]:
             raise RuntimeError("Cluster is not in a healthy state")
 
         selectors = [
