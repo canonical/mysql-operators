@@ -1,0 +1,30 @@
+Dec 07 02:10:29 [32mINFO    [0m root:test_upgrade.py:101 Removing pre-existing direct relation to mysql-test-app
+Dec 07 02:10:29 [32mINFO    [0m jubilant:_juju.py:551 cli: juju remove-relation --model testing mysql:database mysql-test-app:database
+Dec 07 02:10:29 [32mINFO    [0m root:test_upgrade.py:107 Waiting for mysql-test-app to be blocked (no database)
+Dec 07 02:10:41 [32mINFO    [0m jubilant:_juju.py:1803 wait: ready after 11.3s
+Dec 07 02:10:43 [32mINFO    [0m jubilant:_juju.py:1803 wait: ready after 2.6s
+Dec 07 02:10:43 [32mINFO    [0m root:test_upgrade.py:117 Deploying mysql-router
+Dec 07 02:10:43 [32mINFO    [0m jubilant:_juju.py:551 cli: juju deploy --model testing mysql-router mysql-router --base ubuntu@26.04 --channel 8.4/edge
+Dec 07 02:10:45 [32mINFO    [0m root:test_upgrade.py:126 Relating mysql and mysql-test-app through the router
+Dec 07 02:10:45 [32mINFO    [0m jubilant:_juju.py:551 cli: juju integrate --model testing mysql:database mysql-router:backend-database
+Dec 07 02:10:45 [32mINFO    [0m jubilant:_juju.py:551 cli: juju integrate --model testing mysql-test-app:database mysql-router:database
+Dec 07 02:10:46 [32mINFO    [0m root:test_upgrade.py:136 Waiting for all applications to become active
+Dec 07 02:12:52 [32mINFO    [0m jubilant:_juju.py:1803 wait: ready after 125.9s
+Dec 07 02:12:52 [32mINFO    [0m root:test_upgrade.py:147 Ensure continuous writes are incrementing through the router
+Dec 07 02:12:52 [32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model testing --format json
+Dec 07 02:12:52 [32mINFO    [0m root:helpers_ha.py:643 Clearing continuous writes
+Dec 07 02:12:52 [32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model testing --format json mysql-test-app/0 clear-continuous-writes
+Dec 07 02:12:55 [32mINFO    [0m root:helpers_ha.py:645 Starting continuous writes
+Dec 07 02:12:55 [32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model testing --format json mysql-test-app/0 start-continuous-writes
+Dec 07 02:12:56 [32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model testing --format json
+Dec 07 02:12:56 [32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model testing --format json mysql/0 get-cluster-status --wait 300s --params /root/snap/juju/common/tmpmrno2cre
+Dec 07 02:13:02 [32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model testing --format json mysql/0 get-password --params /root/snap/juju/common/tmpdylj8ugi
+Dec 07 02:13:04 [32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model testing --format json
+Dec 07 02:13:05 [32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model testing --format json mysql/0 get-password --params /root/snap/juju/common/tmp02sf4zal
+Dec 07 02:13:08 [32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model testing --format json
+Dec 07 02:13:09 [32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model testing --format json mysql/1 get-password --params /root/snap/juju/common/tmp2gz9d2xd
+Dec 07 02:13:13 [32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model testing --format json
+Dec 07 02:13:13 [32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model testing --format json mysql/2 get-password --params /root/snap/juju/common/tmpcz2tcpzq
+Dec 07 02:13:16 [32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model testing --format json
+Dec 07 02:13:17 [32mINFO    [0m root:helpers_ha.py:650 Clearing continuous writes
+Dec 07 02:13:17 [32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model testing --format json mysql-test-app/0 clear-continuous-writes
