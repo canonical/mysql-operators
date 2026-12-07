@@ -5,6 +5,7 @@ import logging
 import random
 import time
 
+from mysql_shell.executors.errors import ExecutionError
 from mysql_shell.models import InstanceState
 
 from ...state import PeerState
@@ -72,6 +73,18 @@ class SelfHealingManager:
         """Recreate the cluster."""
         self._clients.cluster.drop_metadata()
         self._clients.recreate_cluster(instance_label)
+
+    def reset_replication(self) -> None:
+        """Reset the instance replication."""
+        if self._clients.instance.check_replication():
+            logger.debug("Skipping replication reset: threads are healthy")
+            return
+
+        try:
+            self._clients.instance.stop_replication()
+            self._clients.instance.reset_replication()
+        except ExecutionError as e:
+            logger.warning(f"Failed to reset the replication: {e}")
 
     def stop_replication(self) -> None:
         """Stop the instance replication."""

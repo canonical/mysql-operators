@@ -73,6 +73,25 @@ class MySQLInstanceClient:
             value=value,
         )
 
+    def check_replication(self) -> bool:
+        """Check the status of the replication threads."""
+        query = (
+            "SELECT * "
+            "FROM performance_schema.replication_applier_status_by_coordinator "
+            "WHERE "
+            "    channel_name = 'group_replication_applier' AND "
+            "    service_state = 'OFF' AND "
+            "    last_error_number != 0"
+        )
+
+        try:
+            rows = self._executor.execute_sql(query)
+        except ExecutionError:
+            logger.error("Failed to check the replication threads")
+            raise
+        else:
+            return len(rows) == 0
+
     def create_database(self, database: str) -> None:
         """Create an instance database."""
         self._client.create_instance_database(database)
@@ -299,6 +318,11 @@ class MySQLInstanceClient:
         except ExecutionError as e:
             logger.error(f"Failed to setup group TLS: {e}")
             raise
+
+    def reset_replication(self) -> None:
+        """Reset the replication threads."""
+        query = "RESET REPLICA FOR CHANNEL 'group_replication_applier'"
+        _____ = self._executor.execute_sql(query)
 
     def stop_replication(self) -> None:
         """Stop the replication if enabled."""
