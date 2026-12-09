@@ -77,12 +77,19 @@ class LifecycleManager:
         for user in users:
             self._clients.instance.create_user(user.username, user.password, user.roles)
 
-    def install_system_components(self, components: list[str]) -> None:
-        """Configure the MySQL instance system components."""
+    def install_components(self, components: list[str]) -> None:
+        """Install the MySQL instance components."""
         system_components = ["binlog_utils_udf", "validate_password"]
         system_components = system_components + components
 
         self._clients.instance.install_components(system_components)
+
+    def install_plugins(self, plugins: list[str]) -> None:
+        """Install the MySQL instance plugins."""
+        system_plugins = ["authentication_ldap_simple"]
+        system_plugins = system_plugins + plugins
+
+        self._clients.instance.install_plugins(system_plugins)
 
     def configure_instance(self, username: str, password: str) -> None:
         """Configure the MySQL instance cluster settings."""
