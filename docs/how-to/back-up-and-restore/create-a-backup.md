@@ -50,7 +50,7 @@ tolerance, and to run backups from a non-primary unit.
 ````
 
 The `create-backup` action validates that the unit in charge of the backup is healthy, by:
-- Checking that the MySQL cluster is in a valid state (`OK`, `OK_PARTIAL` or `OK_NO_TOLERANCE` from the InnoDB [cluster status](https://dev.mysql.com/doc/mysql-shell/8.4/enmonitoring-innodb-cluster.html))
+- Checking that the MySQL cluster is in a valid state (`OK`, `OK_PARTIAL` or `OK_NO_TOLERANCE` from the InnoDB [cluster status](https://dev.mysql.com/doc/mysql-shell/8.4/en/monitoring-innodb-cluster.html))
 - Checking that the MySQL instance is in a valid state (`ONLINE` from Replication [member states](https://dev.mysql.com/doc/refman/8.4/en/group-replication-server-states.html).
 
 In order to override these precautions, use the `force` flag:
