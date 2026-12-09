@@ -61,6 +61,7 @@ class ConfigHelper:
             audit_policy=self._charm.config.logs_audit_policy,
             audit_strategy=self._charm.config.plugin_audit_strategy,
             ldap_information=self._charm.ldap.get_ldap_information(),
+            ldap_cert_path=self._charm.ldap.get_ldap_ca_path(),
             ldap_roles_map=self._charm.config.ldap_map,
             ldap_search_attribute=self._charm.config.ldap_search_attribute,
             binlog_retention_days=self._charm.config.binlog_retention_days,

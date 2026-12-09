@@ -10,6 +10,7 @@ class LDAPConfigHelper:
     static_keys = {
         "authentication_ldap_simple_bind_root_dn",
         "authentication_ldap_simple_bind_root_pwd",
+        "authentication_ldap_simple_ca_path",
         "authentication_ldap_simple_server_host",
         "authentication_ldap_simple_server_port",
         "authentication_ldap_simple_tls",
@@ -25,10 +26,13 @@ class LDAPConfigHelper:
         bind_user: str,
         bind_pass: str,
         conn_url: str,
+        cert_path: str | None,
         roles_map: str | None,
         search_attr: str,
     ) -> dict:
         """Return the operator LDAP specific config."""
+        if not cert_path:
+            cert_path = ""
         if not roles_map:
             roles_map = ""
 
@@ -38,6 +42,7 @@ class LDAPConfigHelper:
             "authentication_ldap_simple_bind_base_dn": base_dn,
             "authentication_ldap_simple_bind_root_dn": bind_user,
             "authentication_ldap_simple_bind_root_pwd": bind_pass,
+            "authentication_ldap_simple_ca_path": cert_path,
             "authentication_ldap_simple_group_role_mapping": roles_map,
             "authentication_ldap_simple_user_search_attr": search_attr,
             "authentication_ldap_simple_server_host": conn_url.hostname,

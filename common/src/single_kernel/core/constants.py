@@ -4,6 +4,7 @@
 RELATION_BACKUPS = "s3-parameters"
 RELATION_DATABASE = "database"
 RELATION_LDAP = "ldap"
+RELATION_LDAP_CERTS = "ldap-certificate-transfer"
 RELATION_LOGS_K8S = "logging"
 RELATION_LOGS_VM = "cos-agent"
 RELATION_PEERS = "database-peers"
