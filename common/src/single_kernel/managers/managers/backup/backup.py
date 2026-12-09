@@ -123,16 +123,18 @@ class BaseBackupManager(ABC):
         """Check the MySQL cluster health."""
         instances = self._clients.cluster.fetch_instances()
 
-        if self._clients.cluster.fetch_state() not in [ClusterStatus.OK, ClusterStatus.OK_PARTIAL]:
+        if self._clients.cluster.fetch_state() not in [
+            ClusterStatus.OK,
+            ClusterStatus.OK_PARTIAL,
+            ClusterStatus.OK_NO_TOLERANCE,
+        ]:
             raise RuntimeError("Cluster is not in a healthy state")
 
-        selectors = [
-            lambda i: "Instance has offline_mode enabled" in i.get("instanceErrors", ""),
-            lambda i: i.get("hiddenFromRouter"),
-        ]
-
         for label, info in instances.items():
-            if all(selector(info) for selector in selectors):
+            hidden = info.get("hiddenFromRouter", False)
+            errors = info.get("instanceErrors", [])
+
+            if hidden and "WARNING: Instance has 'offline_mode' enabled." in errors:
                 raise RuntimeError(f"Backup already in progress in instance {label}")
 
     def check_instance(self) -> None:
