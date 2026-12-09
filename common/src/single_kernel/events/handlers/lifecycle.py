@@ -141,9 +141,11 @@ class LifecycleEventHandler(Object):
     def _init_server_service(self) -> None:
         """Initialize the MySQL Server workload service."""
         if self._charm.config.plugin_audit_enabled:
-            self._manager.install_system_components(["audit_log_filter"])
+            self._manager.install_components(["audit_log_filter"])
+            self._manager.install_plugins([])
         else:
-            self._manager.install_system_components([])
+            self._manager.install_components([])
+            self._manager.install_plugins([])
 
     def _set_ports(self) -> None:
         """Update the unit ports."""
