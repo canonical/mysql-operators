@@ -245,6 +245,16 @@ class MySQLInstanceClient:
         else:
             return labels
 
+    def fetch_instance_labels(self, cluster_name: str) -> list[str]:
+        """Fetch the instance labels."""
+        try:
+            labels = self._client.get_cluster_instance_labels(cluster_name)
+        except ExecutionError:
+            logger.warning("Failed to fetch instance labels")
+            return []
+        else:
+            return labels
+
     def flush_native_logs(self, logs: Sequence[LogType]) -> None:
         """Flush the instance native logs."""
         query = self._builder_logs.build_logs_flushing_query(logs)
