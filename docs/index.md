@@ -81,9 +81,9 @@ Explanation <explanation/index>
 :caption: MySQL Router
 :hidden:
 
-Home <mysql-router/index>
-Tutorial <mysql-router/tutorial>
-How-to guides <mysql-router/how-to/index>
-Reference <mysql-router/reference/index>
-Explanation <mysql-router/explanation/index>
+Home <mysql-router/docs/index>
+Tutorial <mysql-router/docs/tutorial>
+How-to guides <mysql-router/docs/how-to/index>
+Reference <mysql-router/docs/reference/index>
+Explanation <mysql-router/docs/explanation/index>
 ```
