@@ -63,7 +63,7 @@ class RollingHelper:
         """Recover the instance after a restart."""
         logger.info("Recovering instance")
 
-        if self._manager.count_cluster_members() == 1:
+        if self._manager.count_cluster_instances(self._charm.cluster_name) == 1:
             self._manager.recover_cluster()
             return
 
