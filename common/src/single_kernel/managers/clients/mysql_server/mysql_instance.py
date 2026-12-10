@@ -37,7 +37,7 @@ class MySQLInstanceClient:
         "validate_password": "file://component_validate_password",
     }
     supported_plugins = {
-        "authentication_ldap_simple": "authentication_ldap_simple.so",
+        "authentication_ldap_sasl": "authentication_ldap_sasl.so",
     }
 
     def __init__(

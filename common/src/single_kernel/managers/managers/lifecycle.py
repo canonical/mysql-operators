@@ -86,7 +86,7 @@ class LifecycleManager:
 
     def install_plugins(self, plugins: list[str]) -> None:
         """Install the MySQL instance plugins."""
-        system_plugins = ["authentication_ldap_simple"]
+        system_plugins = ["authentication_ldap_sasl"]
         system_plugins = system_plugins + plugins
 
         self._clients.instance.install_plugins(system_plugins)

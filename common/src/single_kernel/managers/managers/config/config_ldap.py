@@ -8,12 +8,12 @@ class LDAPConfigHelper:
     """Class to deal with the MySQL server LDAP plugin config."""
 
     static_keys = {
-        "authentication_ldap_simple_bind_root_dn",
-        "authentication_ldap_simple_bind_root_pwd",
-        "authentication_ldap_simple_ca_path",
-        "authentication_ldap_simple_server_host",
-        "authentication_ldap_simple_server_port",
-        "authentication_ldap_simple_tls",
+        "authentication_ldap_sasl_bind_root_dn",
+        "authentication_ldap_sasl_bind_root_pwd",
+        "authentication_ldap_sasl_ca_path",
+        "authentication_ldap_sasl_server_host",
+        "authentication_ldap_sasl_server_port",
+        "authentication_ldap_sasl_tls",
     }
 
     def __init__(self):
@@ -39,13 +39,13 @@ class LDAPConfigHelper:
         conn_url = parse.urlparse(conn_url)
 
         return {
-            "authentication_ldap_simple_bind_base_dn": base_dn,
-            "authentication_ldap_simple_bind_root_dn": bind_user,
-            "authentication_ldap_simple_bind_root_pwd": bind_pass,
-            "authentication_ldap_simple_ca_path": cert_path,
-            "authentication_ldap_simple_group_role_mapping": roles_map,
-            "authentication_ldap_simple_user_search_attr": search_attr,
-            "authentication_ldap_simple_server_host": conn_url.hostname,
-            "authentication_ldap_simple_server_port": conn_url.port,
-            "authentication_ldap_simple_tls": "ON",
+            "authentication_ldap_sasl_bind_base_dn": base_dn,
+            "authentication_ldap_sasl_bind_root_dn": bind_user,
+            "authentication_ldap_sasl_bind_root_pwd": bind_pass,
+            "authentication_ldap_sasl_ca_path": cert_path,
+            "authentication_ldap_sasl_group_role_mapping": roles_map,
+            "authentication_ldap_sasl_user_search_attr": search_attr,
+            "authentication_ldap_sasl_server_host": conn_url.hostname,
+            "authentication_ldap_sasl_server_port": conn_url.port,
+            "authentication_ldap_sasl_tls": "ON",
         }
