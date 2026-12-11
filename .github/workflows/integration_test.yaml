@@ -69,6 +69,11 @@ jobs:
               .stdout.strip()
               .split("\n")
           )
+          # Elected smoke test for jobs that are skipped on pull request CI
+          # (arm64 jobs are only run as a single smoke test on nightly CI)
+          ARM64_SMOKE_TEST = "test_database.py"
+
+          event_name = os.environ["VAR_EVENT_NAME"]
           jobs = []
           for job in spread_jobs:
               # Example `job`: "github-ci:ubuntu-24.04:tests/spread/integration/test_charm.py:juju36"
@@ -79,6 +84,19 @@ jobs:
                   architecture = "arm64"
               else:
                   architecture = "amd64"
+              if event_name == "pull_request":
+                  # Skip non-amd64 jobs on pull request CI
+                  # (single arm64 smoke test runs on nightly CI instead)
+                  if architecture != "amd64":
+                      continue
+                  # Skip the test that depends on an arm64 build of the charm
+                  # (only the amd64 platform is built on pull request CI)
+                  if task == "test_architecture.py":
+                      continue
+              else:
+                  # Only run a single arm64 smoke test on nightly CI
+                  if architecture == "arm64" and task != ARM64_SMOKE_TEST:
+                      continue
               # Example: "test_charm.py:juju36 | amd64"
               name = f"{task}:{variant} | {architecture}"
               # ":" character not valid in GitHub Actions artifact
@@ -93,6 +111,8 @@ jobs:
           print(output)
           with open(os.environ["GITHUB_OUTPUT"], "a") as file:
               file.write(output)
+        env:
+          VAR_EVENT_NAME: ${{ github.event_name }}
       - name: Generate Allure default test results
         if: ${{ github.event_name == 'workflow_dispatch' && github.run_attempt == '1' }}
         working-directory: ${{ inputs.path-to-charm-directory }}
