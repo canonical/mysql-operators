@@ -10,6 +10,7 @@ import pytest
 from charmlibs.rollingops import OperationResult
 from charms.mysql.v0.mysql import MySQLUnableToGetMemberStateError
 from ops.model import ActiveStatus, BlockedStatus, WaitingStatus
+from ops.pebble import Layer
 from ops.testing import Harness
 from tenacity import RetryError, stop_after_attempt, wait_fixed
 
@@ -18,6 +19,7 @@ from constants import (
     BACKUPS_PASSWORD_KEY,
     CLUSTER_ADMIN_PASSWORD_KEY,
     MONITORING_PASSWORD_KEY,
+    MYSQLD_EXPORTER_SERVICE,
     MYSQLD_LOCATION,
     MYSQLD_SERVICE,
     PASSWORD_LENGTH,
@@ -841,4 +843,72 @@ class TestCharm(unittest.TestCase):
         # but mysqld itself is still restarted
         mock_container.pebble.restart_services.assert_called_once_with(
             [MYSQLD_SERVICE], timeout=3600
+        )
+
+    def _start_mysqld_with_env(self, environment: dict) -> None:
+        """Run the charm layer in the testing pebble, with a different mysqld env."""
+        self.harness.set_can_connect("mysql", True)
+        container = self.charm.unit.get_container("mysql")
+        layer = self.charm._pebble_layer.to_dict()
+        layer["services"][MYSQLD_SERVICE]["environment"] = environment
+        container.add_layer(MYSQLD_SERVICE, Layer(layer), combine=True)  # pyright: ignore[reportArgumentType]
+        container.replan()
+
+    @patch("charm.MySQLOperatorCharm.get_unit_address", return_value="mysql-k8s.somedomain")
+    @patch("charm.MySQLOperatorCharm.wait_until_unit_address_is_local")
+    @patch("mysql_k8s_helpers.MySQL.wait_until_mysql_connection")
+    def test_reconcile_pebble_layer_holds_running_mysqld_change(self, _, __, ___):
+        stale_env = {"MYSQLD_PARENT_PID": "1", "NO_PROXY": "stale"}
+        self._start_mysqld_with_env(stale_env)
+
+        with patch.object(self.charm.restart, "request_async_lock") as request_lock:
+            self.charm._reconcile_pebble_layer(self.charm.unit.get_container("mysql"))
+
+        request_lock.assert_called_once_with(callback_id="restart")
+        plan = self.harness.get_container_pebble_plan("mysql")
+        self.assertEqual(plan.services[MYSQLD_SERVICE].environment, stale_env)
+
+    @patch("charm.MySQLOperatorCharm.get_unit_address", return_value="mysql-k8s.somedomain")
+    @patch("charm.MySQLOperatorCharm.wait_until_unit_address_is_local")
+    @patch("mysql_k8s_helpers.MySQL.wait_until_mysql_connection")
+    def test_reconcile_pebble_layer_applies_mysqld_change_when_stopped(self, _, __, ___):
+        self._start_mysqld_with_env({"MYSQLD_PARENT_PID": "1", "NO_PROXY": "stale"})
+        container = self.charm.unit.get_container("mysql")
+        container.stop(MYSQLD_SERVICE)
+
+        with patch.object(self.charm.restart, "request_async_lock") as request_lock:
+            self.charm._reconcile_pebble_layer(container)
+
+        request_lock.assert_not_called()
+        plan = self.harness.get_container_pebble_plan("mysql")
+        self.assertEqual(
+            plan.services[MYSQLD_SERVICE].environment,
+            self.charm._pebble_layer.services[MYSQLD_SERVICE].environment,
+        )
+
+    @patch("charm.MySQLOperatorCharm.unit_initialized", return_value=False)
+    def test_restart_applies_held_mysqld_change(self, _):
+        self._start_mysqld_with_env({"MYSQLD_PARENT_PID": "1", "NO_PROXY": "stale"})
+        container = self.charm.unit.get_container("mysql")
+        stale_user = "stale"
+        layer = {
+            "services": {
+                MYSQLD_EXPORTER_SERVICE: {
+                    "override": "merge",
+                    "environment": {"EXPORTER_USER": stale_user},
+                }
+            }
+        }
+        container.add_layer("exporter", Layer(layer), combine=True)  # pyright: ignore[reportArgumentType]
+
+        self.charm._restart()
+
+        plan = self.harness.get_container_pebble_plan("mysql")
+        # only mysqld is applied, other services are left to a replan
+        self.assertEqual(
+            plan.services[MYSQLD_EXPORTER_SERVICE].environment["EXPORTER_USER"], stale_user
+        )
+        self.assertEqual(
+            plan.services[MYSQLD_SERVICE].environment,
+            self.charm._pebble_layer.services[MYSQLD_SERVICE].environment,
         )

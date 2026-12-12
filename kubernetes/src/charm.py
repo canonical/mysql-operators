@@ -554,11 +554,19 @@ class MySQLOperatorCharm(MySQLCharmBase, TypedCharmBase[CharmConfig]):
 
     def _reconcile_pebble_layer(self, container: Container) -> None:
         """Reconcile pebble layer."""
-        current_layer = container.get_plan()
+        current_services = container.get_plan().services
         new_layer = self._pebble_layer
 
-        if new_layer.services != current_layer.services:
+        if new_layer.services != current_services:
             logger.info("Reconciling the pebble layer")
+
+            if self._is_mysqld_restart_required(container, new_layer, current_services):
+                # A replan would restart mysqld in place on every unit handling the
+                # same event at once, risking quorum loss. Keep the running mysqld
+                # definition and let the rolling restart apply the new one.
+                logger.info("mysqld service definition changed, requesting rolling restart")
+                new_layer = self._layer_with_current_mysqld(new_layer, current_services)
+                self.restart.request_async_lock(callback_id="restart")
 
             # mysqld is started by the replan below, and Group Replication only
             # resolves its local address once, when it initialises
@@ -568,6 +576,28 @@ class MySQLOperatorCharm(MySQLCharmBase, TypedCharmBase[CharmConfig]):
             # (pebble failure restart) until MySQL is ready
             container._pebble.replan_services(timeout=0)
             self._mysql.wait_until_mysql_connection()
+
+    @staticmethod
+    def _is_mysqld_restart_required(
+        container: Container, new_layer: Layer, current_services: dict
+    ) -> bool:
+        """Whether applying the layer would restart an already running mysqld."""
+        current = current_services.get(MYSQLD_SERVICE)
+        if current is None or new_layer.services.get(MYSQLD_SERVICE) == current:
+            return False
+
+        service = container.get_services(MYSQLD_SERVICE).get(MYSQLD_SERVICE)
+        return service is not None and service.is_running()
+
+    @staticmethod
+    def _layer_with_current_mysqld(new_layer: Layer, current_services: dict) -> Layer:
+        """Return the layer with the mysqld service replaced by its current definition."""
+        layer = new_layer.to_dict()
+        layer["services"][MYSQLD_SERVICE] = {
+            **current_services[MYSQLD_SERVICE].to_dict(),
+            "override": "replace",
+        }
+        return Layer(layer)  # pyright: ignore [reportArgumentType]
 
     def wait_until_unit_address_is_local(
         self,
@@ -680,6 +710,16 @@ class MySQLOperatorCharm(MySQLCharmBase, TypedCharmBase[CharmConfig]):
         container = self.unit.get_container(CONTAINER_NAME)
         if not container.can_connect():
             return OperationResult.RETRY_HOLD
+
+        # Apply the mysqld definition change held back by _reconcile_pebble_layer.
+        # Only mysqld is added, the other services are applied by a replan, and
+        # adding a layer does not restart services by itself
+        mysqld_layer = Layer({
+            "services": {
+                MYSQLD_SERVICE: self._pebble_layer.services[MYSQLD_SERVICE].to_dict(),
+            }
+        })
+        container.add_layer(MYSQLD_SERVICE, mysqld_layer, combine=True)
 
         if not self.unit_initialized():
             logger.debug("Restarting standalone mysqld")
