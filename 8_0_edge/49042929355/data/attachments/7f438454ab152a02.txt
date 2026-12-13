@@ -1,0 +1,66 @@
+Dec 13 00:26:18 [32mINFO    [0m jubilant:_juju.py:316 cli: juju status --model testing --format json
+Dec 13 00:26:18 [32mINFO    [0m root:conftest.py:24 Clearing continuous writes
+Dec 13 00:26:18 [32mINFO    [0m jubilant:_juju.py:316 cli: juju run --model testing --format json mysql-test-app/0 clear-continuous-writes
+Dec 13 00:26:21 [32mINFO    [0m root:conftest.py:26 Starting continuous writes
+Dec 13 00:26:21 [32mINFO    [0m jubilant:_juju.py:316 cli: juju run --model testing --format json mysql-test-app/0 start-continuous-writes
+Dec 13 00:26:21 [32mINFO    [0m jubilant:_juju.py:316 cli: juju status --model testing --format json
+Dec 13 00:26:22 [32mINFO    [0m jubilant:_juju.py:316 cli: juju run --model testing --format json mysql-k8s/0 get-cluster-status --wait 300s --params /root/snap/juju/common/tmpib4axdtz
+Dec 13 00:26:24 [32mINFO    [0m jubilant:_juju.py:316 cli: juju run --model testing --format json mysql-k8s/2 get-password --params /root/snap/juju/common/tmp7uqsclx4
+Dec 13 00:26:26 [32mINFO    [0m jubilant:_juju.py:316 cli: juju status --model testing --format json
+Dec 13 00:26:26 [32mINFO    [0m jubilant:_juju.py:316 cli: juju run --model testing --format json mysql-k8s/0 get-password --params /root/snap/juju/common/tmpgl1xnqhp
+Dec 13 00:26:27 [32mINFO    [0m jubilant:_juju.py:316 cli: juju status --model testing --format json
+Dec 13 00:26:28 [32mINFO    [0m jubilant:_juju.py:316 cli: juju run --model testing --format json mysql-k8s/1 get-password --params /root/snap/juju/common/tmp0oykg54_
+Dec 13 00:26:30 [32mINFO    [0m jubilant:_juju.py:316 cli: juju status --model testing --format json
+Dec 13 00:26:30 [32mINFO    [0m jubilant:_juju.py:316 cli: juju run --model testing --format json mysql-k8s/2 get-password --params /root/snap/juju/common/tmp_hvfusmy
+Dec 13 00:26:33 [32mINFO    [0m jubilant:_juju.py:316 cli: juju status --model testing --format json
+Dec 13 00:26:33 [32mINFO    [0m jubilant:_juju.py:316 cli: juju status --model testing --format json
+Dec 13 00:26:33 [32mINFO    [0m root:test_self_healing_corrupted_relay_log.py:89 Killing all instances
+Dec 13 00:26:33 [32mINFO    [0m jubilant:_juju.py:316 cli: juju ssh --model testing --container mysql mysql-k8s/0 'pkill -x mysqld --signal SIGKILL'
+Dec 13 00:26:33 [32mINFO    [0m jubilant:_juju.py:316 cli: juju ssh --model testing --container mysql mysql-k8s/0 'pebble stop mysqld'
+Dec 13 00:26:34 [32mINFO    [0m jubilant:_juju.py:316 cli: juju ssh --model testing --container mysql mysql-k8s/0 'pgrep -x mysqld'
+Dec 13 00:26:34 [32mINFO    [0m jubilant:_juju.py:316 cli: juju ssh --model testing --container mysql mysql-k8s/1 'pkill -x mysqld --signal SIGKILL'
+Dec 13 00:26:34 [32mINFO    [0m jubilant:_juju.py:316 cli: juju ssh --model testing --container mysql mysql-k8s/1 'pebble stop mysqld'
+Dec 13 00:26:35 [32mINFO    [0m jubilant:_juju.py:316 cli: juju ssh --model testing --container mysql mysql-k8s/1 'pgrep -x mysqld'
+Dec 13 00:26:35 [32mINFO    [0m jubilant:_juju.py:316 cli: juju ssh --model testing --container mysql mysql-k8s/2 'pkill -x mysqld --signal SIGKILL'
+Dec 13 00:26:35 [32mINFO    [0m jubilant:_juju.py:316 cli: juju ssh --model testing --container mysql mysql-k8s/2 'pebble stop mysqld'
+Dec 13 00:26:35 [32mINFO    [0m jubilant:_juju.py:316 cli: juju ssh --model testing --container mysql mysql-k8s/2 'pgrep -x mysqld'
+Dec 13 00:26:36 [32mINFO    [0m root:test_self_healing_corrupted_relay_log.py:93 Corrupting the applier relay log on all instances
+Dec 13 00:26:36 [32mINFO    [0m jubilant:_juju.py:316 cli: juju ssh --model testing --container mysql mysql-k8s/0 'relay_log=$(ls /var/lib/mysql/*-relay-bin-group_replication_applier.0* | sort | tail -n 1) && head -c 512 /dev/urandom >> "$relay_log"'
+Dec 13 00:26:36 [32mINFO    [0m jubilant:_juju.py:316 cli: juju ssh --model testing --container mysql mysql-k8s/1 'relay_log=$(ls /var/lib/mysql/*-relay-bin-group_replication_applier.0* | sort | tail -n 1) && head -c 512 /dev/urandom >> "$relay_log"'
+Dec 13 00:26:36 [32mINFO    [0m jubilant:_juju.py:316 cli: juju ssh --model testing --container mysql mysql-k8s/2 'relay_log=$(ls /var/lib/mysql/*-relay-bin-group_replication_applier.0* | sort | tail -n 1) && head -c 512 /dev/urandom >> "$relay_log"'
+Dec 13 00:26:36 [32mINFO    [0m root:test_self_healing_corrupted_relay_log.py:97 Starting all instances
+Dec 13 00:26:36 [32mINFO    [0m jubilant:_juju.py:316 cli: juju ssh --model testing --container mysql mysql-k8s/0 'pebble start mysqld'
+Dec 13 00:26:37 [32mINFO    [0m jubilant:_juju.py:316 cli: juju ssh --model testing --container mysql mysql-k8s/0 'pgrep -x mysqld'
+Dec 13 00:26:38 [32mINFO    [0m jubilant:_juju.py:316 cli: juju ssh --model testing --container mysql mysql-k8s/1 'pebble start mysqld'
+Dec 13 00:26:39 [32mINFO    [0m jubilant:_juju.py:316 cli: juju ssh --model testing --container mysql mysql-k8s/1 'pgrep -x mysqld'
+Dec 13 00:26:39 [32mINFO    [0m jubilant:_juju.py:316 cli: juju ssh --model testing --container mysql mysql-k8s/2 'pebble start mysqld'
+Dec 13 00:26:41 [32mINFO    [0m jubilant:_juju.py:316 cli: juju ssh --model testing --container mysql mysql-k8s/2 'pgrep -x mysqld'
+Dec 13 00:26:41 [32mINFO    [0m jubilant:_juju.py:316 cli: juju model-config --model testing --format json
+Dec 13 00:26:41 [32mINFO    [0m jubilant:_juju.py:316 cli: juju model-config --model testing update-status-hook-interval=10s
+Dec 13 00:26:41 [32mINFO    [0m root:test_self_healing_corrupted_relay_log.py:104 Waiting units to enter maintenance
+Dec 13 00:27:45 [32mINFO    [0m root:test_self_healing_corrupted_relay_log.py:112 Waiting units to be back online
+Dec 13 00:28:48 [32mINFO    [0m jubilant:_juju.py:316 cli: juju model-config --model testing update-status-hook-interval=5m
+Dec 13 00:28:48 [32mINFO    [0m root:test_self_healing_corrupted_relay_log.py:118 Check that all units are online
+Dec 13 00:28:48 [32mINFO    [0m jubilant:_juju.py:316 cli: juju run --model testing --format json mysql-k8s/0 get-cluster-status --wait 300s --params /root/snap/juju/common/tmp79sfyft7
+Dec 13 00:28:55 [32mINFO    [0m root:test_self_healing_corrupted_relay_log.py:121 Check the applier relay log was reset on all instances
+Dec 13 00:28:55 [32mINFO    [0m jubilant:_juju.py:316 cli: juju debug-log --model testing --replay --no-tail --level=WARNING --include=unit-mysql-k8s-0
+Dec 13 00:28:56 [32mINFO    [0m jubilant:_juju.py:316 cli: juju run --model testing --format json mysql-k8s/0 get-password --params /root/snap/juju/common/tmpotrc7gj0
+Dec 13 00:28:57 [32mINFO    [0m jubilant:_juju.py:316 cli: juju status --model testing --format json
+Dec 13 00:28:57 [32mINFO    [0m jubilant:_juju.py:316 cli: juju debug-log --model testing --replay --no-tail --level=WARNING --include=unit-mysql-k8s-1
+Dec 13 00:28:58 [32mINFO    [0m jubilant:_juju.py:316 cli: juju run --model testing --format json mysql-k8s/1 get-password --params /root/snap/juju/common/tmp3ytb5mio
+Dec 13 00:28:59 [32mINFO    [0m jubilant:_juju.py:316 cli: juju status --model testing --format json
+Dec 13 00:28:59 [32mINFO    [0m jubilant:_juju.py:316 cli: juju debug-log --model testing --replay --no-tail --level=WARNING --include=unit-mysql-k8s-2
+Dec 13 00:29:00 [32mINFO    [0m jubilant:_juju.py:316 cli: juju run --model testing --format json mysql-k8s/2 get-password --params /root/snap/juju/common/tmpi3bi8d8z
+Dec 13 00:29:05 [32mINFO    [0m jubilant:_juju.py:316 cli: juju status --model testing --format json
+Dec 13 00:29:05 [32mINFO    [0m jubilant:_juju.py:316 cli: juju status --model testing --format json
+Dec 13 00:29:05 [32mINFO    [0m jubilant:_juju.py:316 cli: juju run --model testing --format json mysql-k8s/0 get-cluster-status --wait 300s --params /root/snap/juju/common/tmpyy76hxnh
+Dec 13 00:29:08 [32mINFO    [0m jubilant:_juju.py:316 cli: juju run --model testing --format json mysql-k8s/2 get-password --params /root/snap/juju/common/tmpvwaiqybv
+Dec 13 00:29:09 [32mINFO    [0m jubilant:_juju.py:316 cli: juju status --model testing --format json
+Dec 13 00:29:10 [32mINFO    [0m jubilant:_juju.py:316 cli: juju run --model testing --format json mysql-k8s/0 get-password --params /root/snap/juju/common/tmp0rbd0_4c
+Dec 13 00:29:11 [32mINFO    [0m jubilant:_juju.py:316 cli: juju status --model testing --format json
+Dec 13 00:29:11 [32mINFO    [0m jubilant:_juju.py:316 cli: juju run --model testing --format json mysql-k8s/1 get-password --params /root/snap/juju/common/tmp30utg83d
+Dec 13 00:29:13 [32mINFO    [0m jubilant:_juju.py:316 cli: juju status --model testing --format json
+Dec 13 00:29:13 [32mINFO    [0m jubilant:_juju.py:316 cli: juju run --model testing --format json mysql-k8s/2 get-password --params /root/snap/juju/common/tmp6r1nnfix
+Dec 13 00:29:15 [32mINFO    [0m jubilant:_juju.py:316 cli: juju status --model testing --format json
+Dec 13 00:29:15 [32mINFO    [0m root:conftest.py:31 Clearing continuous writes
+Dec 13 00:29:15 [32mINFO    [0m jubilant:_juju.py:316 cli: juju run --model testing --format json mysql-test-app/0 clear-continuous-writes
