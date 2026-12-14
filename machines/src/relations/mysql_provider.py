@@ -20,7 +20,7 @@ from charms.mysql.v0.mysql import (
 )
 from ops.charm import RelationBrokenEvent, RelationDepartedEvent, RelationJoinedEvent
 from ops.framework import Object
-from ops.model import ActiveStatus, BlockedStatus
+from ops.model import ActiveStatus
 
 from constants import DB_RELATION_NAME, PASSWORD_LENGTH, PEER
 from utils import generate_random_password
@@ -262,9 +262,9 @@ class MySQLProvider(Object):
             MySQLCreateApplicationDatabaseError,
             MySQLCreateApplicationScopedUserError,
             MySQLGetMySQLVersionError,
-        ) as e:
-            logger.exception("Failed to set up database relation", exc_info=e)
-            self.charm.unit.status = BlockedStatus("Failed to set up relation")
+        ):
+            logger.exception("Failed to set up database relation")
+            raise
 
     def _on_database_broken(self, event: RelationBrokenEvent) -> None:
         """Handle the removal of database relation.
