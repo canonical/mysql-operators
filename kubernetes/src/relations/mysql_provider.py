@@ -20,7 +20,7 @@ from charms.mysql.v0.mysql import (
 )
 from ops.charm import PebbleReadyEvent, RelationBrokenEvent, RelationDepartedEvent
 from ops.framework import Object
-from ops.model import ActiveStatus, BlockedStatus
+from ops.model import ActiveStatus
 
 from constants import CONTAINER_NAME, CONTAINER_RESTARTS, DB_RELATION_NAME, PASSWORD_LENGTH
 from utils import dotappend, generate_random_password
@@ -163,9 +163,9 @@ class MySQLProvider(Object):
             MySQLCreateApplicationDatabaseError,
             MySQLCreateApplicationScopedUserError,
             MySQLGetMySQLVersionError,
-        ) as e:
-            logger.exception("Failed to set up database relation", exc_info=e)
-            self.charm.unit.status = BlockedStatus("Failed to create scoped user")
+        ):
+            logger.exception("Failed to set up database relation")
+            raise
         except TimeoutError:
             logger.exception("Timed out waiting for k8s service to be ready")
             raise
