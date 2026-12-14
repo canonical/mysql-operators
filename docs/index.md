@@ -78,12 +78,8 @@ Explanation <explanation/index>
 ```
 
 ```{toctree}
-:caption: MySQL Router
+:titlesonly:
 :hidden:
 
-Home <mysql-router/docs/index>
-Tutorial <mysql-router/docs/tutorial>
-How-to guides <mysql-router/docs/how-to/index>
-Reference <mysql-router/docs/reference/index>
-Explanation <mysql-router/docs/explanation/index>
+MySQL Router documentation <mysql-router/docs/index>
 ```
