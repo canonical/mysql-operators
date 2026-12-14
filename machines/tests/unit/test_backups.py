@@ -343,6 +343,15 @@ Juju Version: 0.0.0
         self.assertIsNone(error_message)
 
     @patch("mysql_vm_helpers.MySQL.get_cluster_status")
+    def test_can_cluster_perform_backup_single_unit(self, _get_cluster_status):
+        """Test that a healthy single-unit cluster can perform backups without force."""
+        _get_cluster_status.return_value = {"defaultReplicaSet": {"status": "OK_NO_TOLERANCE"}}
+
+        success, error_message = self.mysql_backups._can_cluster_perform_backup()
+        self.assertTrue(success)
+        self.assertIsNone(error_message)
+
+    @patch("mysql_vm_helpers.MySQL.get_cluster_status")
     def test_can_cluster_perform_backup_failure(self, _get_cluster_status):
         """Test failure of _can_unit_perform_backup()."""
         # test unknown state
