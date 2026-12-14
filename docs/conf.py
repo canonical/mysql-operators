@@ -256,6 +256,9 @@ exclude_patterns = [
     "doc-cheat-sheet*",
     ".venv*",
     "_dev",
+    "**/README*",
+    "mysql-router/.github/**",
+    "mysql-router/*.md"
 ]
 
 # Adds custom CSS files, located under 'html_static_path'
