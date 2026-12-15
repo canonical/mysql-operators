@@ -10,7 +10,7 @@ from ops.charm import (
     RelationDepartedEvent,
 )
 from ops.framework import Object
-from ops.model import ActiveStatus, BlockedStatus
+from ops.model import ActiveStatus
 
 from ...core import RELATION_DATABASE, ROLENAME_ROUTER
 from ...libs import DatabaseProvides, DatabaseRequestedEvent
@@ -114,9 +114,9 @@ class DatabaseEventHandler(Object):
                 self._set_database(relation_id, database)
             self._set_database_user(relation_id, database, extra_roles)
             self._set_database_version(relation_id)
-        except RuntimeError:
-            self._charm.set_unit_status(BlockedStatus("Failed to create database"))
-            return
+        except RuntimeError as e:
+            logger.error(f"Failed to setup database relation: {e}")
+            raise
 
         self._charm.set_unit_status(ActiveStatus())
         self._charm.update_app_labels()
