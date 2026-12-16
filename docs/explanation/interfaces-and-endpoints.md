@@ -136,9 +136,9 @@ juju relate mysql:db-router mysql-router:db-router
 ```
 
 ```{note}
-Make sure to deploy identical [series/base](https://documentation.ubuntu.com/juju/3.6/reference/machine/#machine-base) for `keystone` and `mysql-router` applications.
+Make sure to deploy identical [series/base](https://canonical.com/juju/docs/juju-cli/3.6/reference/charm/#machine-base) for `keystone` and `mysql-router` applications.
 
-This is necessary due to the [subordinate](https://documentation.ubuntu.com/juju/3.6/reference/charm/#subordinate-charm) charm nature of `mysql-router`.
+This is necessary due to the [subordinate](https://canonical.com/juju/docs/juju-cli/3.6/reference/charm/#subordinate-charm) charm nature of `mysql-router`.
 ```
 
 ### `mysql-shared` interface, `shared-db` endpoint (VM only) 

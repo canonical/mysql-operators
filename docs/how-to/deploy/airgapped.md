@@ -197,7 +197,7 @@ Use the official {ref}`release notes <release-notes>` as a reference.
 
 ## Additional resources
 
-* [Enterprise Store documentation](https://documentation.ubuntu.com/enterprise-store/main/) (formerly Snap Store Proxy)
+* [Enterprise Store documentation](https://ubuntu.com/enterprise-store/docs/) (formerly Snap Store Proxy)
 * [Installing Charmed Kubernetes offline](https://ubuntu.com/kubernetes/docs/install-offline)
-* [Install Charmed Kubeflow in an airgapped environment](https://documentation.ubuntu.com/charmed-kubeflow/how-to/install/install-airgapped/)
+* [Install Charmed Kubeflow in an airgapped environment](https://canonical.com/mlops/kubeflow/docs/latest/how-to/install/install-air-gapped/)
 * [Wikipedia | Air gap (networking)](https://en.wikipedia.org/wiki/Air_gap_(networking))

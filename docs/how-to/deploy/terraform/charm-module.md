@@ -41,6 +41,7 @@ Clone the MySQL operators repository and navigate to the terraform module:
 :sync: vm
 
     git clone https://github.com/canonical/mysql-operators.git
+    git checkout 8.0/edge
     cd machines/terraform
 ```
 
@@ -48,6 +49,7 @@ Clone the MySQL operators repository and navigate to the terraform module:
 :sync: k8s
 
     git clone https://github.com/canonical/mysql-operators.git
+    git checkout 8.0/edge
     cd kubernetes/terraform
 ```
 ````

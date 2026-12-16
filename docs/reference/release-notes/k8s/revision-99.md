@@ -40,7 +40,7 @@ If you are jumping over several stable revisions, make sure to check {ref}`previ
 
 ## Bug fixes
 
-Canonical Data issues are now public on both [Jira](https://warthogs.atlassian.net/jira/software/c/projects/DPE/issues/) and [GitHub](https://github.com/canonical/mysql-k8s-operator/issues) platforms.<br/>[GitHub Releases](https://github.com/canonical/mysql-k8s-operator/releases) provide a detailed list of bug fixes/PRs/Git commits for each revision.<br/>Highlights for the current revision:
+Canonical Data issues are now public on both [Jira](https://warthogs.atlassian.net/jira/software/c/projects/DPE/issues/) and [GitHub](https://github.com/canonical/mysql-operators/issues) platforms.<br/>[GitHub Releases](https://github.com/canonical/mysql-operators/releases) provide a detailed list of bug fixes/PRs/Git commits for each revision.<br/>Highlights for the current revision:
 
 * [DPE-1919](https://warthogs.atlassian.net/browse/DPE-1919) Fixed GKE [deployment support](https://charmhub.io/mysql-k8s/docs/h-deploy-gke)
 * [DPE-1519](https://warthogs.atlassian.net/browse/DPE-1519) Stabilized integration with mysql-route-k8s
@@ -71,6 +71,6 @@ Canonical Data issues are now public on both [Jira](https://warthogs.atlassian.n
 
 ## How to reach us
 
-If you would like to chat with us about your use-cases or ideas, you can reach us at [Canonical Mattermost public channel](https://chat.charmhub.io/charmhub/channels/data-platform) or [Discourse](https://discourse.charmhub.io/). Check all other contact details [here](https://charmhub.io/mysql-k8s/docs/r-contacts).
+If you would like to chat with us about your use-cases or ideas, contact the Canonical Data Platform team through our [Matrix](https://matrix.to/#/#charmhub-data-platform:ubuntu.com) channel.
 
-Consider [opening a GitHub issue](https://github.com/canonical/mysql-k8s-operator/issues) if you want to open a bug report.<br/>[Contribute](https://github.com/canonical/mysql-k8s-operator/blob/main/CONTRIBUTING.md) to the project!
+See: {ref}`contacts`

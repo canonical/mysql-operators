@@ -161,4 +161,3 @@ terraform destroy -var 'model=<model-uuid>'
 ```
 
 Feel free to {ref}`contact us <contacts>` if you have any question and collaborate with us on GitHub!
-
