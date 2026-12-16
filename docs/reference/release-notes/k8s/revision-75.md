@@ -27,10 +27,6 @@ See also: {ref}`System requirements <system-requirements>`
 * DB access outside of Juju using “[data-integrator](https://charmhub.io/data-integrator)”
 * Data import using standard tools e.g. mysqldump, etc.
 
-|Charm |Version |Charm channel |Documentation |License|
-|------|--------|--------------|--------------|-------|
-|[MySQL K8s](https://github.com/canonical/mysql-k8s-operator) | 8.0.32 |[8.0/stable](https://charmhub.io/mysql-k8s) (r75) |[Tutorial](https://charmhub.io/mysql-k8s/docs/t-overview), [README](https://github.com/canonical/mysql-k8s-operator/blob/main/README.md), [Contributing](https://github.com/canonical/mysql-k8s-operator/blob/main/CONTRIBUTING.md)| [Apache 2.0](https://github.com/canonical/mysql-k8s-operator/blob/main/LICENSE) |
-
 **Full Changelog**: https://github.com/canonical/mysql-k8s-operator/commits/rev75
 
 ## What is inside the charms
@@ -55,8 +51,6 @@ Please contact us, see details below, if you are considering migrating from othe
 
 ## How to reach us
 
-If you would like to chat with us about your use-cases or ideas, you can reach us at [Canonical Mattermost public channel](https://chat.charmhub.io/charmhub/channels/data-platform) or [Discourse](https://discourse.charmhub.io/). Check all other contact details [here](https://charmhub.io/mysql-k8s/docs/r-contacts).
+If you would like to chat with us about your use-cases or ideas, contact the Canonical Data Platform team through our [Matrix](https://matrix.to/#/#charmhub-data-platform:ubuntu.com) channel.
 
-Consider [opening a GitHub issue](https://github.com/canonical/mysql-k8s-operator/issues) if you want to open a bug report. [Contribute](https://github.com/canonical/mysql-k8s-operator/blob/main/CONTRIBUTING.md) to the project!
-
-> These release notes were originally posted [here](https://discourse.charmhub.io/t/juju-operators-for-postgresql-and-mysql-are-now-stable/10223).
+See: {ref}`contacts`
