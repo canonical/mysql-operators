@@ -67,7 +67,7 @@ In Charmed MySQL, authentication layers can be enabled for:
 
 Authentication to MySQL Router is based on the [caching_sha2_password auth plugin](https://dev.mysql.com/doc/refman/8.0/en/caching-sha2-pluggable-authentication.html).
 
-Credentials are exchanged via [Juju secrets](https://canonical-juju.readthedocs-hosted.com/en/latest/user/howto/manage-secrets/).
+Credentials are exchanged via [Juju secrets](https://canonical.com/juju/docs/juju-cli/latest/howto/manage-secrets/).
 
 ### MySQL cluster authentication
 
@@ -79,5 +79,4 @@ An internal user is used for this authentication with its hashed password stored
 
 Authentication to MySQL Router is based on the [caching_sha2_password auth plugin](https://dev.mysql.com/doc/refman/8.0/en/caching-sha2-pluggable-authentication.html).
 
-Credentials are exchanged via [Juju secrets](https://canonical-juju.readthedocs-hosted.com/en/latest/user/howto/manage-secrets/).
-
+Credentials are exchanged via [Juju secrets](https://canonical.com/juju/docs/juju-cli/latest/howto/manage-secrets/).

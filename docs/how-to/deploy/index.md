@@ -7,7 +7,7 @@ myst:
 (deploy)=
 # How to deploy MySQL
 
-The basic requirements for deploying a charm are the [Juju client](https://documentation.ubuntu.com/juju/3.6/) and a [cloud](https://documentation.ubuntu.com/juju/3.6/reference/cloud/) .
+The basic requirements for deploying a charm are the [Juju client](https://canonical.com/juju/docs/juju-cli/3.6/reference/juju-cli/) and a [cloud](https://canonical.com/juju/docs/juju-cli/3.6/reference/cloud/) .
 
 If you are not sure where to start, or would like a more guided walkthrough for setting up your environment, see the {ref}`tutorial`.
 
@@ -15,14 +15,14 @@ If you are not sure where to start, or would like a more guided walkthrough for 
 
 Charmed MySQL can be deployed using the Juju CLI directly, or via Terraform.
 
-To deploy via the **Juju CLI**, you need to first [bootstrap](https://juju.is/docs/juju/juju-bootstrap) a cloud controller and create a [model](https://canonical-juju.readthedocs-hosted.com/en/latest/user/reference/model/):
+To deploy via the **Juju CLI**, you need to first [bootstrap](https://canonical.com/juju/docs/juju-cli/3.6/reference/juju-cli/list-of-juju-cli-commands/bootstrap/) a cloud controller and create a [model](https://canonical.com/juju/docs/juju-cli/3.6/reference/model/):
 
 ```shell
 juju bootstrap <cloud name> <controller name>
 juju add-model <model name>
 ```
 
-Then, use the [`juju deploy`](https://canonical-juju.readthedocs-hosted.com/en/latest/user/reference/juju-cli/list-of-juju-cli-commands/deploy/) command:
+Then, use the [`juju deploy`](https://canonical.com/juju/docs/juju-cli/3.6/reference/juju-cli/list-of-juju-cli-commands/deploy/) command:
 
 ````{tab-set}
 ```{tab-item} VM

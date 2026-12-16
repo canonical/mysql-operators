@@ -83,8 +83,8 @@ This charm is based on the [`charmed-mysql` snap] Revision [113/114][snap rev113
 ## Contact us
   
 Charmed MySQL is an open source project that warmly welcomes community contributions, suggestions, fixes, and constructive feedback.  
-* Raise software issues or feature requests on [**GitHub**](https://github.com/canonical/mysql-operator/issues)  
-*  Report security issues through [**Launchpad**](https://wiki.ubuntu.com/DebuggingSecurity#How%20to%20File)  
+* Raise software issues or feature requests on [**GitHub**](https://github.com/canonical/mysql-operators/issues)  
+*  Report security issues through [**Launchpad**](https://wiki.ubuntu.com/Security/Debugging)  
 * Contact the Canonical Data Platform team through our [Matrix](https://matrix.to/#/#charmhub-data-platform:ubuntu.com) channel.
 
 <!--Links-->

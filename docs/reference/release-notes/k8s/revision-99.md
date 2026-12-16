@@ -40,7 +40,7 @@ If you are jumping over several stable revisions, make sure to check {ref}`previ
 
 ## Bug fixes
 
-Canonical Data issues are now public on both [Jira](https://warthogs.atlassian.net/jira/software/c/projects/DPE/issues/) and [GitHub](https://github.com/canonical/mysql-k8s-operator/issues) platforms.<br/>[GitHub Releases](https://github.com/canonical/mysql-k8s-operator/releases) provide a detailed list of bug fixes/PRs/Git commits for each revision.<br/>Highlights for the current revision:
+Canonical Data issues are now public on both [Jira](https://warthogs.atlassian.net/jira/software/c/projects/DPE/issues/) and [GitHub](https://github.com/canonical/mysql-operators/issues) platforms.<br/>[GitHub Releases](https://github.com/canonical/mysql-operators/releases) provide a detailed list of bug fixes/PRs/Git commits for each revision.<br/>Highlights for the current revision:
 
 * [DPE-1919](https://warthogs.atlassian.net/browse/DPE-1919) Fixed GKE [deployment support](https://charmhub.io/mysql-k8s/docs/h-deploy-gke)
 * [DPE-1519](https://warthogs.atlassian.net/browse/DPE-1519) Stabilized integration with mysql-route-k8s
