@@ -16,8 +16,8 @@ This page summarises resources for setting up deployments where an external appl
 The available options are heavily depend on the cloud/hardware/virtualization in use. One of the possible options is to use [virtual IP addresses (VIP)](https://en.wikipedia.org/wiki/Virtual_IP_address) which the MySQL Router charm provides with assist of the charm/interface `hacluster`. 
 
 Please follow the MySQL Router documentation:
-* [MySQL Router for machines](https://github.com/canonical/mysql-router-operators/blob/8.4/edge/kubernetes/docs/how-to/h-external-access.md)
-* [MySQL Router for Kubernetes](https://github.com/canonical/mysql-router-operators/blob/8.4/edge/machines/docs/how-to/h-external-access.md)
+* {ref}`MySQL Router for machines <external-access-vm>`.
+* {ref}`MySQL Router for kubernetes <external-access-k8s>`.
 
 ## External relation (Juju)
 
