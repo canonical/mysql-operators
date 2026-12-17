@@ -77,7 +77,7 @@ In order to integrate with this charm, every table created by the integrated app
 
 **Legacy relations are deprecated and will be discontinued** from Charmed MySQL 8.4 onward. Their usage should be avoided.
 
-For information about legacy interfaces, see the [Charmed MySQL 8.0 documentation](https://canonical-charmed-mysql.readthedocs-hosted.com/8.0/explanation/interfaces-and-endpoints/)
+For information about legacy interfaces, see the [Charmed MySQL 8.0 documentation](https://canonical.com/data/mysql/docs/8.0/explanation/interfaces-and-endpoints/)
 
 <!--BADGES-->
 

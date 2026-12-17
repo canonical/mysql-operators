@@ -70,8 +70,8 @@ Charmed MySQL operator and Charmed MySQL Router operator install a pinned revisi
 New versions (revisions) of charmed operators can be released to upgrade workloads, the operator's code, or both. It is important to refresh the charm regularly to make sure the workload is as secure as possible.
 
 For more information on upgrading the charm, see {ref}`refresh`, as well as the {ref}`release-notes`:
-* [MySQL Router for machines](https://github.com/canonical/mysql-router-operators/blob/8.4/edge/kubernetes/docs/how-to/h-upgrade.md)
-* [MySQL Router for Kubernetes](https://github.com/canonical/mysql-router-operators/blob/8.4/edge/machines/docs/how-to/h-upgrade.md)
+* {ref}`MySQL Router for machines <upgrade-router>`.
+* {ref}`MySQL Router for kubernetes <upgrade-router>`.
 
 ### Encryption
 
@@ -149,10 +149,10 @@ cryptography
 [Harden your cluster's security]: https://cloud.google.com/kubernetes-engine/docs/concepts/security-overview
 
 <!-- Cloud credentials links -->
-[OpenStack cloud and Juju]: https://canonical-juju.readthedocs-hosted.com/en/latest/user/reference/cloud/list-of-supported-clouds/the-openstack-cloud-and-juju/
+[OpenStack cloud and Juju]: https://canonical.com/juju/docs/juju-cli/latest/reference/cloud/list-of-supported-clouds/openstack/
 [Juju AWS Permission]: https://discourse.charmhub.io/t/juju-aws-permissions/5307
 [AWS Instance Profiles]: https://discourse.charmhub.io/t/using-aws-instance-profiles-with-juju-2-9/5185
-[Juju on AWS]: https://juju.is/docs/juju/amazon-ec2
+[Juju on AWS]: https://canonical.com/juju/docs/juju-cli/latest/reference/cloud/list-of-supported-clouds/amazon-ec2/
 [Juju Azure Permission]: https://juju.is/docs/juju/microsoft-azure
 [How to use Juju with Microsoft Azure]: https://discourse.charmhub.io/t/how-to-use-juju-with-microsoft-azure/15219
-[Google GCE cloud and Juju]: https://canonical-juju.readthedocs-hosted.com/en/latest/user/reference/cloud/list-of-supported-clouds/the-google-gce-cloud-and-juju/  
+[Google GCE cloud and Juju]: https://canonical.com/juju/docs/juju-cli/latest/reference/cloud/list-of-supported-clouds/google-gce/
