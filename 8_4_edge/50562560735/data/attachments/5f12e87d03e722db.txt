@@ -1,0 +1,14 @@
+Dec 20 01:39:41 [32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model testing --format json
+Dec 20 01:39:41 [32mINFO    [0m root:test_replication_logs_rotation.py:74 Stopping the log rotate dispatcher
+Dec 20 01:39:41 [32mINFO    [0m jubilant:_juju.py:551 cli: juju exec --model testing --format json --unit mysql-k8s/1 -- 'pkill -f logrotate/main.py --signal SIGKILL'
+Dec 20 01:39:45 [32mINFO    [0m root:test_replication_logs_rotation.py:80 Removing existing archive directories
+Dec 20 01:39:45 [32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model testing --container mysql mysql-k8s/1 'find /var/lib/mysql/archive/archive_audit -maxdepth 1 -delete'
+Dec 20 01:39:46 [32mINFO    [0m root:test_replication_logs_rotation.py:88 Writing some data to the text log files
+Dec 20 01:39:47 [32mINFO    [0m root:test_replication_logs_rotation.py:80 Removing existing archive directories
+Dec 20 01:39:47 [32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model testing --container mysql mysql-k8s/1 'find /var/lib/mysql/archive/archive_error -maxdepth 1 -delete'
+Dec 20 01:39:47 [32mINFO    [0m root:test_replication_logs_rotation.py:88 Writing some data to the text log files
+Dec 20 01:39:49 [32mINFO    [0m root:test_replication_logs_rotation.py:97 Dispatching custom event to rotate logs
+Dec 20 01:39:49 [32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model testing mysql-k8s/1 'juju-exec JUJU_DISPATCH_PATH=hooks/log_rotation /var/lib/juju/agents/unit-mysql-k8s-1/charm/dispatch'
+Dec 20 01:39:53 [32mINFO    [0m root:test_replication_logs_rotation.py:100 Ensuring log files were rotated
+Dec 20 01:39:55 [32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model testing --container mysql mysql-k8s/1 'ls -la /var/lib/mysql/archive/archive_audit'
+Dec 20 01:39:57 [32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model testing --container mysql mysql-k8s/1 'ls -la /var/lib/mysql/archive/archive_error'
