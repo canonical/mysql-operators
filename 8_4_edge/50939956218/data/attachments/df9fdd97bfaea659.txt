@@ -1,0 +1,32 @@
+Dec 22 02:14:01 [32mINFO    [0m integration.integration.test_backup_gcp:test_backup_gcp.py:264 Deploying a new mysql cluster
+Dec 22 02:14:01 [32mINFO    [0m jubilant:_juju.py:551 cli: juju deploy --model testing /root/snap/juju/common/tmp51ffongj/_temp.charm another-mysql --base ubuntu@26.04 --config cluster-name=test_cluster --config profile=testing
+Dec 22 02:16:11 [32mINFO    [0m jubilant:_juju.py:1803 wait: ready after 122.6s
+Dec 22 02:16:11 [32mINFO    [0m jubilant:_juju.py:551 cli: juju integrate --model testing another-mysql s3-integrator
+Dec 22 02:16:28 [32mINFO    [0m jubilant:_juju.py:1803 wait: ready after 16.4s
+Dec 22 02:16:28 [32mINFO    [0m integration.integration.test_backup_gcp:test_backup_gcp.py:289 Rotating all mysql credentials
+Dec 22 02:16:28 [32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model testing --format json
+Dec 22 02:16:28 [32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model testing --format json another-mysql/0 get-cluster-status --wait 300s --params /root/snap/juju/common/tmpwjglv_sd
+Dec 22 02:16:32 [32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model testing --format json
+Dec 22 02:16:32 [32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model testing --format json another-mysql/0 set-password --params /root/snap/juju/common/tmpdlcwkrd2
+Dec 22 02:16:36 [32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model testing --format json another-mysql/0 set-password --params /root/snap/juju/common/tmp0yo89gej
+Dec 22 02:16:39 [32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model testing --format json another-mysql/0 get-password --params /root/snap/juju/common/tmpyp57qdq2
+Dec 22 02:16:44 [32mINFO    [0m integration.integration.test_backup_gcp:test_backup_gcp.py:302 Syncing S3 config and credentials
+Dec 22 02:16:44 [32mINFO    [0m jubilant:_juju.py:551 cli: juju add-secret --model testing 71e94156 --file /root/snap/juju/common/tmpsfavxgum
+Dec 22 02:16:45 [32mINFO    [0m jubilant:_juju.py:551 cli: juju grant-secret --model testing secret:o3tijmlnlj6fou9k375g s3-integrator
+Dec 22 02:16:45 [32mINFO    [0m jubilant:_juju.py:551 cli: juju config --model testing s3-integrator credentials=secret:o3tijmlnlj6fou9k375g endpoint=https://storage.googleapis.com bucket=data-charms-testing path=mysql/33b44a1f-8232-4408-be4b-3642cc0afbcd region=us-east-1
+Dec 22 02:16:49 [32mINFO    [0m jubilant:_juju.py:1803 wait: ready after 4.0s
+Dec 22 02:16:49 [32mINFO    [0m integration.integration.test_backup_gcp:test_backup_gcp.py:311 Restoring backup_id='2026-12-22T02:04:39Z'
+Dec 22 02:16:49 [32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model testing --format json another-mysql/0 restore --params /root/snap/juju/common/tmp5zq14t1k
+Dec 22 02:17:30 [32mINFO    [0m integration.integration.test_backup_gcp:test_backup_gcp.py:315 Ensuring that the pre-backup inserted value exists in database, while post-backup inserted value does not
+Dec 22 02:17:30 [32mINFO    [0m integration.integration.test_backup_gcp:test_backup_gcp.py:329 Inserting value after restore
+Dec 22 02:17:30 [32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model testing --format json
+Dec 22 02:17:30 [32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model testing --format json
+Dec 22 02:17:31 [32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model testing --format json another-mysql/0 get-cluster-status --wait 300s --params /root/snap/juju/common/tmppus_wr1o
+Dec 22 02:17:34 [32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model testing --format json another-mysql/0 get-password --params /root/snap/juju/common/tmpxnt8o7ec
+Dec 22 02:17:37 [32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model testing --format json
+Dec 22 02:17:37 [32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model testing --format json
+Dec 22 02:17:37 [32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model testing --format json
+Dec 22 02:17:38 [32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model testing --format json another-mysql/0 get-password --params /root/snap/juju/common/tmp4n91u832
+Dec 22 02:17:40 [32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model testing --format json
+Dec 22 02:17:40 [32mINFO    [0m integration.integration.test_backup_gcp:test_backup_gcp.py:334 Ensuring that pre-backup and post-restore values exist in the database
+Dec 22 02:17:40 [32mINFO    [0m integration.integration.test_backup_gcp:test_backup_gcp.py:58 Cleaning backups from cloud buckets
