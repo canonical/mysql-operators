@@ -69,6 +69,12 @@ jobs:
               .stdout.strip()
               .split("\n")
           )
+          # Elected smoke tests for jobs that are skipped on pull request CI
+          # (arm64 & juju 2.9 jobs are only run as a single smoke test each on nightly CI)
+          ARM64_SMOKE_TEST = "test_database.py"
+          JUJU29_SMOKE_TEST = "test_database.py"
+
+          event_name = os.environ["VAR_EVENT_NAME"]
           jobs = []
           for job in spread_jobs:
               # Example `job`: "github-ci:ubuntu-24.04:tests/spread/integration/test_charm.py:juju36"
@@ -79,6 +85,24 @@ jobs:
                   architecture = "arm64"
               else:
                   architecture = "amd64"
+              if event_name == "pull_request":
+                  # Skip non-amd64 & juju 2.9 jobs on pull request CI
+                  # (single smoke tests for each run on nightly CI instead)
+                  if architecture != "amd64" or variant == "juju29":
+                      continue
+                  # Skip the test that depends on an arm64 build of the charm
+                  # (only the amd64 platform is built on pull request CI)
+                  if task == "test_architecture.py":
+                      continue
+              else:
+                  # Only run a single arm64 & juju 2.9 smoke test on nightly CI
+                  if (
+                      architecture == "arm64"
+                      and task != ARM64_SMOKE_TEST
+                      or variant == "juju29"
+                      and task != JUJU29_SMOKE_TEST
+                  ):
+                      continue
               # Example: "test_charm.py:juju36 | amd64"
               name = f"{task}:{variant} | {architecture}"
               # ":" character not valid in GitHub Actions artifact
@@ -93,6 +117,8 @@ jobs:
           print(output)
           with open(os.environ["GITHUB_OUTPUT"], "a") as file:
               file.write(output)
+        env:
+          VAR_EVENT_NAME: ${{ github.event_name }}
       - name: Generate Allure default test results
         if: ${{ github.event_name == 'workflow_dispatch' && github.run_attempt == '1' }}
         working-directory: ${{ inputs.path-to-charm-directory }}
