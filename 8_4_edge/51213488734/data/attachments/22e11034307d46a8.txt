@@ -1,0 +1,32 @@
+Dec 23 01:43:40 [32mINFO    [0m integration.integration.test_backup_ceph:test_backup_ceph.py:464 Deploying a new mysql cluster
+Dec 23 01:43:41 [32mINFO    [0m jubilant:_juju.py:551 cli: juju deploy --model testing /root/snap/juju/common/tmpwml335vs/_temp.charm another-mysql --base ubuntu@26.04 --config cluster-name=test_cluster --config profile=testing
+Dec 23 01:46:02 [32mINFO    [0m jubilant:_juju.py:1803 wait: ready after 133.3s
+Dec 23 01:46:02 [32mINFO    [0m jubilant:_juju.py:551 cli: juju integrate --model testing another-mysql s3-integrator
+Dec 23 01:46:23 [32mINFO    [0m jubilant:_juju.py:1803 wait: ready after 20.1s
+Dec 23 01:46:23 [32mINFO    [0m integration.integration.test_backup_ceph:test_backup_ceph.py:490 Rotating all mysql credentials
+Dec 23 01:46:23 [32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model testing --format json
+Dec 23 01:46:23 [32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model testing --format json another-mysql/0 get-cluster-status --wait 300s --params /root/snap/juju/common/tmp7bww58j9
+Dec 23 01:46:25 [32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model testing --format json
+Dec 23 01:46:25 [32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model testing --format json another-mysql/0 set-password --params /root/snap/juju/common/tmpi5207zmj
+Dec 23 01:46:29 [32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model testing --format json another-mysql/0 set-password --params /root/snap/juju/common/tmpvy1a2wwk
+Dec 23 01:46:34 [32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model testing --format json another-mysql/0 get-password --params /root/snap/juju/common/tmp1nonxa7a
+Dec 23 01:46:40 [32mINFO    [0m integration.integration.test_backup_ceph:test_backup_ceph.py:503 Syncing S3 config and credentials
+Dec 23 01:46:40 [32mINFO    [0m jubilant:_juju.py:551 cli: juju add-secret --model testing 623b9233 --file /root/snap/juju/common/tmpnvqzt218
+Dec 23 01:46:40 [32mINFO    [0m jubilant:_juju.py:551 cli: juju grant-secret --model testing secret:mjpcia6sp49a9c7g4j30 s3-integrator
+Dec 23 01:46:40 [32mINFO    [0m jubilant:_juju.py:551 cli: juju config --model testing s3-integrator credentials=secret:mjpcia6sp49a9c7g4j30 endpoint=https://10.1.0.56 bucket=testbucket path=mysql region=default tls-ca-chain=LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURqVENDQW5XZ0F3SUJBZ0lVSnlRb3NyV1BTQjZ2THhHbUs1QnRtdjRUeWp3d0RRWUpLb1pJaHZjTkFRRUwKQlFBd1ZqRUxNQWtHQTFVRUJoTUNWVk14RHpBTkJnTlZCQWdNQmtSbGJtbGhiREVVTUJJR0ExVUVCd3dMVTNCeQphVzVuWm1sbGJHUXhEREFLQmdOVkJBb01BMFJwY3pFU01CQUdBMVVFQXd3Sk1UQXVNUzR3TGpVMk1CNFhEVEkyCk1USXlNekF4TWpNME5Wb1hEVEk1TVRBeE1qQXhNak0wTlZvd1ZqRUxNQWtHQTFVRUJoTUNWVk14RHpBTkJnTlYKQkFnTUJrUmxibWxoYkRFVU1CSUdBMVVFQnd3TFUzQnlhVzVuWm1sbGJHUXhEREFLQmdOVkJBb01BMFJwY3pFUwpNQkFHQTFVRUF3d0pNVEF1TVM0d0xqVTJNSUlCSWpBTkJna3Foa2lHOXcwQkFRRUZBQU9DQVE4QU1JSUJDZ0tDCkFRRUF2am9BN0R4S25jRVlkYkgyRG5QWUFBMHpabXIwZGYyTkI2a0VqcWM3a3JXdGNweVFqSmlJak11WXNiNHAKZkY1aDFQYnpWSk5UMHZITVZnRlFRRk94WlpRNm5nanlPYjh0bEI2VVZCMWVDbFNWUTU2UUxpeGRvS3pnOW4yagpMeFBBcWJYZWRjK0x6Q3Uza1I4c2RBSjlRbUlBbTdibllVbkdUVmNibzhiTWZaampNZ2lQbEZYRllUUzRid2FPCnpVb2J3WUY5K3FSdlYxbmpma1BoZjBzSng3YzNwZFdxL2l1cTZuVHR4eXBSU3YzRHdocVY2WXJ0QTBPRVp5ZWIKY0pPLzZsWmJWMWpSQWl0cFdUQ1lFSGxoWXRkcnI1eWg2UmVXazM1VkJkdnA5N1NmN3dNQ0I5NkxCdzNXcUpMSQpNQkpFaktJd2hoMGF3anFUcVBySHl5bTlPUUlEQVFBQm8xTXdVVEFkQmdOVkhRNEVGZ1FVVldxblVacTlncGEzCnZIYWZMbWcxbFk1Q3dnd3dId1lEVlIwakJCZ3dGb0FVVldxblVacTlncGEzdkhhZkxtZzFsWTVDd2d3d0R3WUQKVlIwVEFRSC9CQVV3QXdFQi96QU5CZ2txaGtpRzl3MEJBUXNGQUFPQ0FRRUFLLzdNSklSQzFMa0ZpeW1lQUxTYgpaaHdPQU9yVEFsMUZyVDhRYVZsdmxmOTJXZ0xqM0dHd2xqejVTUTlNK0UzbFJCcG1LS0RCSmNrYUlZdHdNSHljCnJJbWo5SXo3dzlESXorYkxaVEQzQXkwRU5Uc0pTNWIwWGlERTNyYWJQOVp0aS9LNk5JZ0ZsUWJWWmZXNysrUTEKL0RIQ3Q1OUNxd3BaTGc5ZjYrNkZRMXR1NHRvc0h1TE55eHoyeElPUmtyRnVDbzRRNzB6YTl5UDJBUGZDd2NPQQpDR1UvUmgyTDBUN2k4UzJQQ2N4YXUyTjRpTUVwUzJIeCtoSFBZcjJzODdFMFlKSzM4c2laMkpCUUdMQkdmNkFDCkVqMFlSRUk2b2RmY2syY2NmZGJVYlFCVnFEL2ZLc3ZJek9aTTdhZ3lHOGh5VWRSaURPWmIzNVNad2g2M2ZIcEgKaWc9PQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==
+Dec 23 01:46:44 [32mINFO    [0m jubilant:_juju.py:1803 wait: ready after 3.9s
+Dec 23 01:46:44 [32mINFO    [0m integration.integration.test_backup_ceph:test_backup_ceph.py:512 Restoring backup_id='2026-12-23T01:34:53Z'
+Dec 23 01:46:44 [32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model testing --format json another-mysql/0 restore --params /root/snap/juju/common/tmpjznbpttf
+Dec 23 01:47:19 [32mINFO    [0m integration.integration.test_backup_ceph:test_backup_ceph.py:516 Ensuring that the pre-backup inserted value exists in database, while post-backup inserted value does not
+Dec 23 01:47:19 [32mINFO    [0m integration.integration.test_backup_ceph:test_backup_ceph.py:530 Inserting value after restore
+Dec 23 01:47:19 [32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model testing --format json
+Dec 23 01:47:20 [32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model testing --format json
+Dec 23 01:47:20 [32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model testing --format json another-mysql/0 get-cluster-status --wait 300s --params /root/snap/juju/common/tmpada7fot6
+Dec 23 01:47:25 [32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model testing --format json another-mysql/0 get-password --params /root/snap/juju/common/tmphm_mm2kd
+Dec 23 01:47:28 [32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model testing --format json
+Dec 23 01:47:28 [32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model testing --format json
+Dec 23 01:47:28 [32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model testing --format json
+Dec 23 01:47:28 [32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model testing --format json another-mysql/0 get-password --params /root/snap/juju/common/tmpl7d07t2t
+Dec 23 01:47:32 [32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model testing --format json
+Dec 23 01:47:32 [32mINFO    [0m integration.integration.test_backup_ceph:test_backup_ceph.py:535 Ensuring that pre-backup and post-restore values exist in the database
+Dec 23 01:47:32 [32mINFO    [0m integration.integration.test_backup_ceph:test_backup_ceph.py:249 Cleaning backups from cloud buckets
