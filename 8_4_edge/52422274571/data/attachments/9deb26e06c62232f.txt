@@ -1,0 +1,36 @@
+Dec 29 01:52:18 [32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model testing --format json
+Dec 29 01:52:18 [32mINFO    [0m root:test_replication_logs_rotation.py:66 Stopping any running logrotate jobs
+Dec 29 01:52:18 [32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model testing mysql/0 'sudo pkill -f logrotate/main.py --signal SIGTERM'
+Dec 29 01:52:20 [32mINFO    [0m root:test_replication_logs_rotation.py:72 Removing existing archive directories
+Dec 29 01:52:20 [32mINFO    [0m jubilant:_juju.py:551 cli: juju exec --model testing --format json --unit mysql/0 -- 'sudo find /var/snap/charmed-mysql/common/var/lib/mysql/archive/archive_audit -maxdepth 1 -delete'
+Dec 29 01:52:20 [32mINFO    [0m root:test_replication_logs_rotation.py:75 Writing some data to the text log files
+Dec 29 01:52:20 [32mINFO    [0m jubilant:_juju.py:551 cli: juju scp --model testing -- /root/snap/juju/common/tmpfxlsuee7/tmpfchlkh39 mysql/0:/tmp/file
+Dec 29 01:52:21 [32mINFO    [0m jubilant:_juju.py:551 cli: juju exec --model testing --format json --unit mysql/0 -- 'sudo mv /tmp/file /var/snap/charmed-mysql/common/var/lib/mysql/logs/audit.log'
+Dec 29 01:52:21 [32mINFO    [0m jubilant:_juju.py:551 cli: juju exec --model testing --format json --unit mysql/0 -- 'sudo chown snap_daemon:root /var/snap/charmed-mysql/common/var/lib/mysql/logs/audit.log'
+Dec 29 01:52:22 [32mINFO    [0m root:test_replication_logs_rotation.py:72 Removing existing archive directories
+Dec 29 01:52:22 [32mINFO    [0m jubilant:_juju.py:551 cli: juju exec --model testing --format json --unit mysql/0 -- 'sudo find /var/snap/charmed-mysql/common/var/lib/mysql/archive/archive_error -maxdepth 1 -delete'
+Dec 29 01:52:22 [32mINFO    [0m root:test_replication_logs_rotation.py:75 Writing some data to the text log files
+Dec 29 01:52:22 [32mINFO    [0m jubilant:_juju.py:551 cli: juju scp --model testing -- /root/snap/juju/common/tmpi0ajzz3j/tmpe5u1u2sz mysql/0:/tmp/file
+Dec 29 01:52:22 [32mINFO    [0m jubilant:_juju.py:551 cli: juju exec --model testing --format json --unit mysql/0 -- 'sudo mv /tmp/file /var/snap/charmed-mysql/common/var/lib/mysql/logs/error.log'
+Dec 29 01:52:22 [32mINFO    [0m jubilant:_juju.py:551 cli: juju exec --model testing --format json --unit mysql/0 -- 'sudo chown snap_daemon:root /var/snap/charmed-mysql/common/var/lib/mysql/logs/error.log'
+Dec 29 01:52:23 [32mINFO    [0m root:test_replication_logs_rotation.py:83 Executing logrotate
+Dec 29 01:52:23 [32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model testing mysql/0 'sudo juju-exec JUJU_DISPATCH_PATH=hooks/log_rotation /var/lib/juju/agents/unit-mysql-0/charm/dispatch'
+Dec 29 01:52:26 [32mINFO    [0m root:test_replication_logs_rotation.py:86 Ensuring log files were rotated
+Dec 29 01:52:26 [32mINFO    [0m jubilant:_juju.py:551 cli: juju exec --model testing --format json --unit mysql/0 -- 'sudo cp /var/snap/charmed-mysql/common/var/lib/mysql/logs/audit.log /tmp/file'
+Dec 29 01:52:27 [32mINFO    [0m jubilant:_juju.py:551 cli: juju exec --model testing --format json --unit mysql/0 -- 'sudo chown ubuntu:ubuntu /tmp/file'
+Dec 29 01:52:27 [32mINFO    [0m jubilant:_juju.py:551 cli: juju scp --model testing -- mysql/0:/tmp/file /root/snap/juju/common/tmpcobh2m_x/_temp
+Dec 29 01:52:28 [32mINFO    [0m jubilant:_juju.py:551 cli: juju exec --model testing --format json --unit mysql/0 -- 'sudo rm /tmp/file'
+Dec 29 01:52:28 [32mINFO    [0m jubilant:_juju.py:551 cli: juju exec --model testing --format json --unit mysql/0 -- 'sudo ls -la /var/snap/charmed-mysql/common/var/lib/mysql/archive/archive_audit'
+Dec 29 01:52:29 [32mINFO    [0m jubilant:_juju.py:551 cli: juju exec --model testing --format json --unit mysql/0 -- 'sudo cp /var/snap/charmed-mysql/common/var/lib/mysql/archive/archive_audit/audit.log-20261229_0152 /tmp/file'
+Dec 29 01:52:29 [32mINFO    [0m jubilant:_juju.py:551 cli: juju exec --model testing --format json --unit mysql/0 -- 'sudo chown ubuntu:ubuntu /tmp/file'
+Dec 29 01:52:30 [32mINFO    [0m jubilant:_juju.py:551 cli: juju scp --model testing -- mysql/0:/tmp/file /root/snap/juju/common/tmppjdjdpp_/_temp
+Dec 29 01:52:30 [32mINFO    [0m jubilant:_juju.py:551 cli: juju exec --model testing --format json --unit mysql/0 -- 'sudo rm /tmp/file'
+Dec 29 01:52:31 [32mINFO    [0m jubilant:_juju.py:551 cli: juju exec --model testing --format json --unit mysql/0 -- 'sudo cp /var/snap/charmed-mysql/common/var/lib/mysql/logs/error.log /tmp/file'
+Dec 29 01:52:31 [32mINFO    [0m jubilant:_juju.py:551 cli: juju exec --model testing --format json --unit mysql/0 -- 'sudo chown ubuntu:ubuntu /tmp/file'
+Dec 29 01:52:31 [32mINFO    [0m jubilant:_juju.py:551 cli: juju scp --model testing -- mysql/0:/tmp/file /root/snap/juju/common/tmpzrrzc0yw/_temp
+Dec 29 01:52:32 [32mINFO    [0m jubilant:_juju.py:551 cli: juju exec --model testing --format json --unit mysql/0 -- 'sudo rm /tmp/file'
+Dec 29 01:52:32 [32mINFO    [0m jubilant:_juju.py:551 cli: juju exec --model testing --format json --unit mysql/0 -- 'sudo ls -la /var/snap/charmed-mysql/common/var/lib/mysql/archive/archive_error'
+Dec 29 01:52:32 [32mINFO    [0m jubilant:_juju.py:551 cli: juju exec --model testing --format json --unit mysql/0 -- 'sudo cp /var/snap/charmed-mysql/common/var/lib/mysql/archive/archive_error/error.log-20261229_0152 /tmp/file'
+Dec 29 01:52:32 [32mINFO    [0m jubilant:_juju.py:551 cli: juju exec --model testing --format json --unit mysql/0 -- 'sudo chown ubuntu:ubuntu /tmp/file'
+Dec 29 01:52:33 [32mINFO    [0m jubilant:_juju.py:551 cli: juju scp --model testing -- mysql/0:/tmp/file /root/snap/juju/common/tmpptbvdw7r/_temp
+Dec 29 01:52:33 [32mINFO    [0m jubilant:_juju.py:551 cli: juju exec --model testing --format json --unit mysql/0 -- 'sudo rm /tmp/file'
