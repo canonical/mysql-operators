@@ -1,0 +1,14 @@
+Jan 02 00:27:44 [32mINFO    [0m jubilant:_juju.py:316 cli: juju version --format json
+Jan 02 00:27:44 [32mINFO    [0m integration.integration.helpers_backups:helpers_backups.py:69 Deploying mysql
+Jan 02 00:27:44 [32mINFO    [0m jubilant:_juju.py:316 cli: juju deploy --model testing ./mysql_ubuntu@22.04-amd64.charm mysql --base ubuntu@22.04 --config cluster-name=test_cluster --config profile=testing --num-units 3
+Jan 02 00:27:51 [32mINFO    [0m integration.integration.helpers_backups:helpers_backups.py:77 Deploying s3 integrator
+Jan 02 00:27:51 [32mINFO    [0m jubilant:_juju.py:316 cli: juju deploy --model testing s3-integrator s3-integrator --base ubuntu@22.04 --channel 1/stable
+Jan 02 00:33:54 [32mINFO    [0m integration.integration.helpers_backups:helpers_backups.py:93 Rotating mysql credentials
+Jan 02 00:33:54 [32mINFO    [0m jubilant:_juju.py:316 cli: juju status --model testing --format json
+Jan 02 00:33:54 [32mINFO    [0m jubilant:_juju.py:316 cli: juju run --model testing --format json mysql/0 get-cluster-status --wait 300s --params /root/snap/juju/common/tmp7dhafhuf
+Jan 02 00:33:57 [32mINFO    [0m jubilant:_juju.py:316 cli: juju run --model testing --format json mysql/0 set-password --params /root/snap/juju/common/tmpik3gk4t3
+Jan 02 00:34:01 [32mINFO    [0m integration.integration.helpers_backups:helpers_backups.py:100 Configuring s3 integrator and integrating it with mysql
+Jan 02 00:34:04 [32mINFO    [0m jubilant:_juju.py:316 cli: juju config --model testing s3-integrator endpoint=https://s3.amazonaws.com bucket=data-charms-testing path=mysql/79f10ccc-efe2-4b08-859f-acd923d3aa85 region=us-east-1
+Jan 02 00:34:04 [32mINFO    [0m jubilant:_juju.py:316 cli: juju status --model testing --format json
+Jan 02 00:34:05 [32mINFO    [0m jubilant:_juju.py:316 cli: juju run --model testing --format json s3-integrator/0 sync-s3-credentials --params /root/snap/juju/common/tmp5kyip3xe
+Jan 02 00:34:20 [32mINFO    [0m jubilant:_juju.py:316 cli: juju integrate --model testing mysql s3-integrator
